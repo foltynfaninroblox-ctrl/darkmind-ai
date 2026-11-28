@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkMind AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+.app{display:flex;height:100vh}
+.sidebar{width:230px;background:#111;padding:18px;border-right:1px solid #292929}
+.logo{font-size:23px;font-weight:bold;color:#ff3030;margin-bottom:25px}
+button{border:0;border-radius:8px;padding:12px;color:white;background:#252525;cursor:pointer}
+.new-chat,.settings{width:100%;margin-bottom:12px;text-align:left}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.header{padding:20px;border-bottom:1px solid #292929;font-weight:bold}
+.chat{flex:1;overflow-y:auto;padding:20px}
+.welcome{text-align:center;margin-top:100px;color:#aaa}
+.welcome h1{color:white}
+.welcome span{color:#ff3030}
+.message{display:flex;gap:12px;margin-bottom:25px;line-height:1.6}
+.avatar{font-size:22px}
+.message-content{flex:1;min-width:0}
+.name{color:#ff4545;font-weight:bold;margin-bottom:6px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.input-area{padding:15px;border-top:1px solid #292929}
+.input-box{display:flex;background:#191919;border:1px solid #444;border-radius:12px;padding:8px}
+textarea{flex:1;background:transparent;color:white;border:0;outline:0;resize:none;padding:10px;min-width:0}
+.send{background:#e32636;font-size:20px}
+.history{margin-top:25px;color:#888;font-size:12px}
+.history div{padding:10px;background:#191919;margin-top:8px;border-radius:7px;color:white;cursor:pointer;overflow:hidden}
+.modal{display:none;position:fixed;inset:0;background:#000c;justify-content:center;align-items:center;padding:15px}
+.modal-box{background:#171717;padding:25px;border-radius:12px;width:100%;max-width:350px}
+.modal-box input{width:100%;padding:13px;background:#090909;border:1px solid #444;color:white;border-radius:7px;margin:12px 0}
+.modal-box button{width:100%;margin-top:8px;background:#e32636}
+@media(max-width:600px){.sidebar{width:115px;padding:10px}.logo{font-size:16px}.chat{padding:12px}}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<aside class="sidebar">
+<div class="logo">🤖 DarkMind</div>
+<button class="new-chat" onclick="newChat()">＋ New Chat</button>
+<button class="settings" onclick="openSettings()">⚙ Settings</button>
+<div class="history" id="history">RECENT CHATS</div>
+</aside>
+
+<main class="main">
+<header class="header">DarkMind AI</header>
+
+<section class="chat" id="chat">
+<div class="welcome" id="welcome">
+<div style="font-size:55px">🤖</div>
+<h1>Welcome to <span>DarkMind</span></h1>
+<p>Your personal AI workspace. Ask anything and explore new ideas.</p>
+</div>
+<div id="messages"></div>
+</section>
+
+<footer class="input-area">
+<div class="input-box">
+<textarea id="prompt" placeholder="Message DarkMind AI..." rows="1"></textarea>
+<button class="send" onclick="sendMessage()">➤</button>
+</div>
+</footer>
+</main>
+</div>
+
+<div class="modal" id="settingsModal">
+<div class="modal-box">
+<h3>Gemini API Settings</h3>
+<input type="password" id="apiKey" placeholder="Enter your Gemini API key">
+<button onclick="saveKey()">Save Key</button>
+<button onclick="closeSettings()" style="background:#333">Close</button>
+<p style="color:#888;font-size:11px">
+Your key is kept in memory for this session. Never publish your API key in the source code.
+</p>
+</div>
+</div>
+
+<script>
+let API_KEY = "";
+const MODEL = "gemini-3.8-flash";
+
+let chats = [];
+let currentChat = null;
+
+function openSettings(){
+ document.getElementById("settingsModal").style.display="flex";
+}
+
+function closeSettings(){
+ document.getElementById("settingsModal").style.display="none";
+}
+
+function saveKey(){
+ API_KEY=document.getElementById("apiKey").value.trim();
+ if(!API_KEY){alert("Please enter your API key.");return;}
+ closeSettings();
+ alert("API key added for this session!");
+}
+
+function newChat(){
+ currentChat={title:"New conversation",messages:[]};
+ chats.unshift(currentChat);
+ render();
+ renderHistory();
+}
+
+function addMessage(role,text){
+ let row=document.createElement("div");
+ row.className="message";
+
+ let avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=role==="user"?"👤":"🤖";
+
+ let content=document.createElement("div");
+ content.className="message-content";
+
+ let name=document.createElement("div");
+ name.className="name";
+ name.textContent=role==="user"?"You":"DarkMind AI";
+
+ let message=document.createElement("div");
+ message.className="text";
+ message.textContent=text;
+
+ content.append(name,message);
+ row.append(avatar,content);
+ document.getElementById("messages").append(row);
+ document.getElementById("chat").scrollTop=999999;
+}
+
+function render(){
+ let box=document.getElementById("messages");
+ box.innerHTML="";
+
+ let welcome=document.getElementById("welcome");
+
+ if(!currentChat||!currentChat.messages.length){
+  welcome.style.display="block";
+  return;
+ }
+
+ welcome.style.display="none";
+ currentChat.messages.forEach(m=>addMessage(m.role,m.text));
+}
+
+function renderHistory(){
+ let box=document.getElementById("history");
+ box.innerHTML="RECENT CHATS";
+
+ chats.forEach(c=>{
+  let item=document.createElement("div");
+  item.textContent="💬 "+c.title;
+  item.onclick=()=>{
+   currentChat=c;
+   render();
+  };
+  box.append(item);
+ });
+}
+
+async function askGemini(messages){
+
+ const response=await fetch(
+  "https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent",
+  {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "x-goog-api-key":API_KEY
+   },
+   body:JSON.stringify({
+    contents:messages.map(m=>({
+     role:m.role==="assistant"?"model":"user",
+     parts:[{text:m.text}]
+    }))
+   })
+  }
+ );
+
+ const data=await response.json();
+
+ if(!response.ok){
+  throw new Error(data.error?.message||"Gemini request failed");
+ }
+
+ return data.candidates?.[0]?.content?.parts
+  ?.map(p=>p.text||"").join("")||"No response received.";
+}
+
+async function sendMessage(){
+
+ let input=document.getElementById("prompt");
+ let text=input.value.trim();
+
+ if(!text)return;
+
+ if(!API_KEY){
+  openSettings();
+  alert("Please add your Gemini API key first.");
+  return;
+ }
+
+ if(!currentChat)newChat();
+
+ input.value="";
+
+ currentChat.messages.push({role:"user",text});
+
+ if(currentChat.messages.length===1){
+  currentChat.title=text.slice(0,25);
+ }
+
+ render();
+ renderHistory();
+
+ let loading={role:"assistant",text:"Thinking..."};
+ currentChat.messages.push(loading);
+ render();
+
+ try{
+  let conversation=currentChat.messages.slice(0,-1);
+  let answer=await askGemini(conversation);
+  loading.text=answer;
+ }catch(error){
+  loading.text="Error: "+error.message;
+ }
+
+ render();
+}
+
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+
+renderHistory();
+</script>
+
+</body>
+</html>
