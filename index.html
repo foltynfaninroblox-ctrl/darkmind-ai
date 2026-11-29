@@ -7,6 +7,7 @@
 <meta name="description" content="DarkMind AI — your AI assistant for Roblox scripting, coding, and creative problem-solving.">
 <title>DarkMind AI — Build. Hack. Create.</title>
 <style>
+/* Header treatment inspired by the approved DarkMind concept */
 :root{color-scheme:dark;--bg:#090506;--panel:#13090b;--panel2:#1b0b0e;--line:#4a171f;--red:#f01835;--red2:#ff4055;--text:#faf7f8;--muted:#aaa0a4;--glow:0 0 34px #f0183526}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -14,11 +15,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 25%,#31
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#64121b 1px,transparent 1px),linear-gradient(90deg,#64121b 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
 button,textarea{font:inherit}
 .app{position:relative;min-height:100vh;overflow:hidden}
-header{height:94px;max-width:1240px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #4a171f66}
-.brand{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:850;letter-spacing:-.8px}
-.brand-mark{width:48px;height:48px;border:1px solid #8e1426;border-radius:16px;display:grid;place-items:center;color:#ff314b;background:linear-gradient(145deg,#2b090e,#100507);box-shadow:var(--glow);font-size:26px}
+header{height:112px;width:100%;max-width:none;margin:0;padding:0 max(26px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border:1px solid #641523;border-left:0;border-right:0;border-bottom:2px solid #f01835;border-radius:0 0 28px 28px;background:linear-gradient(110deg,#100609f5,#080506f8 55%,#17070bf5);box-shadow:0 8px 34px #f0183525,inset 0 -1px 0 #ff405566;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:17px;font-size:clamp(23px,4vw,38px);font-weight:900;letter-spacing:-1.2px;text-transform:uppercase;text-shadow:0 2px 16px #000}
+.brand-mark{width:66px;height:66px;border:1px solid #a51b32;border-radius:22px;display:grid;place-items:center;color:#ff2948;background:linear-gradient(145deg,#310a12,#100507);box-shadow:0 0 28px #f0183533;font-size:34px;position:relative}
 .brand b{color:var(--red2)}
-.menu{width:48px;height:48px;border:1px solid #4a171f;border-radius:14px;background:#16090c;color:white;font-size:25px}
+.brand:after{content:"";width:13px;height:13px;border-radius:50%;background:#ff2443;box-shadow:0 0 0 5px #f0183522,0 0 22px #ff2443;order:-1;margin-left:2px}
+.menu{width:64px;height:64px;border:1px solid #51212b;border-radius:20px;background:linear-gradient(145deg,#160d10,#080608);color:white;font-size:30px;box-shadow:inset 0 1px #ffffff0b;transition:.2s}.menu:hover{border-color:#f01835;box-shadow:0 0 22px #f0183528}
 main{max-width:1240px;margin:auto;padding:54px 34px 180px}
 .hero{position:relative;max-width:900px;padding:22px 0 38px}
 .eyebrow{display:inline-flex;align-items:center;gap:11px;border:1px solid #57202a;border-radius:99px;background:#17090d;padding:9px 17px;color:#d6c5ca;font-size:14px}
@@ -68,13 +70,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .powered{text-align:center;color:#8f8186;font-size:13px;margin:28px 0 0}
 .powered b{color:#f5e9ed}
 @media(min-width:900px){.hero:after{content:"";position:absolute;z-index:-1;right:-240px;top:10px;width:540px;height:540px;border:1px solid #9c152a55;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 35px,#8c132322 36px 37px),repeating-linear-gradient(0deg,transparent 0 38px,#8c132322 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#8c132322 39px 40px);box-shadow:inset 0 0 70px #f0183510,0 0 70px #f0183510}}
-@media(max-width:650px){header{height:78px;padding:0 18px}.brand{font-size:20px;gap:10px}.brand-mark{width:42px;height:42px;border-radius:14px}main{padding:35px 18px 170px}.hero{padding:10px 0 25px}h1{font-size:clamp(45px,12vw,67px);letter-spacing:-2.8px;margin:28px 0 19px}.hero p{font-size:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:0 12px;min-height:54px;font-size:14px}.features{margin:34px 0 35px}.feature{padding:14px 5px}.feature strong{font-size:21px}.feature span{font-size:12px}.assistant{padding:18px 14px;border-radius:21px}.assistant-avatar{width:52px;height:52px;flex-basis:52px}.assistant-title{font-size:19px}.tagline{font-size:13px}.intro{padding:14px;font-size:14px}.composer-wrap{padding:10px 12px 13px}.hint{font-size:10px}}
+@media(max-width:650px){header{height:84px;padding:0 16px;border-radius:0 0 20px 20px}.brand{font-size:clamp(18px,5vw,24px);gap:9px;letter-spacing:-.7px}.brand:after{width:9px;height:9px;box-shadow:0 0 0 3px #f0183522,0 0 14px #ff2443}.brand-mark{width:46px;height:46px;border-radius:15px;font-size:25px}.menu{width:46px;height:46px;border-radius:14px;font-size:23px}main{padding:35px 18px 170px}.hero{padding:10px 0 25px}h1{font-size:clamp(45px,12vw,67px);letter-spacing:-2.8px;margin:28px 0 19px}.hero p{font-size:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:0 12px;min-height:54px;font-size:14px}.features{margin:34px 0 35px}.feature{padding:14px 5px}.feature strong{font-size:21px}.feature span{font-size:12px}.assistant{padding:18px 14px;border-radius:21px}.assistant-avatar{width:52px;height:52px;flex-basis:52px}.assistant-title{font-size:19px}.tagline{font-size:13px}.intro{padding:14px;font-size:14px}.composer-wrap{padding:10px 12px 13px}.hint{font-size:10px}}
 @media(max-width:380px){.actions{grid-template-columns:1fr}.features{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid #54202a}.eyebrow{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><span class="brand-mark">◉</span><span>DarkMind <b>AI</b></span></div><button class="menu" type="button" aria-label="Scroll to chat" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">☰</button></header>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">✺</span><span>DARKMIND <b>AI</b></span></div><button class="menu" type="button" aria-label="Scroll to chat" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">☰</button></header>
 <main>
 <section class="hero">
 <div class="eyebrow"><span class="pulse"></span> Next-Gen AI for Developers & Creators</div>
