@@ -263,8 +263,11 @@ function closeChat() {
   chatDrawer.hidden = true;
   quickMenu.hidden = true;
 }
+const conversationHistory = [];
+
 function resetChat() {
   chat.replaceChildren();
+  conversationHistory.length = 0;
   chatEmpty.hidden = false;
   chatDrawer.hidden = true;
   quickMenu.hidden = true;
@@ -392,6 +395,7 @@ function extractAnswer(data) {
 async function send(message) {
   chatEmpty.hidden = true;
   addMessage(message, "user");
+  conversationHistory.push({role:"user", text:message});
   button.disabled = true;
   input.disabled = true;
   const loading = addMessage("Thinking…", "ai");
@@ -402,7 +406,7 @@ async function send(message) {
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {"Content-Type":"application/json", "Accept":"text/event-stream"},
-      body: JSON.stringify({message}),
+      body: JSON.stringify({message, history:conversationHistory.slice(-20)}),
       signal: controller.signal
     });
     if (!response.ok) {
@@ -445,6 +449,8 @@ async function send(message) {
       if (!received) throw new Error("The AI returned an empty response. Please try again.");
     }
     renderAssistantResponse(loading, received);
+    conversationHistory.push({role:"model", text:received});
+    if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
   } catch (error) {
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError" ? "The request took too long. Please try again." : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
