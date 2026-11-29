@@ -2,177 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Darkmind AI</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>DarkMind AI</title>
 <style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#121219;--line:#292936;--red:#f04452;--text:#f5f5f7;--muted:#a1a1b0}
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
-}
-
-header{
- background:#151515;
- padding:18px;
- border-bottom:1px solid #8b0000;
- color:#ff3030;
- font-size:23px;
- font-weight:bold;
-}
-
-#chat{
- height:75vh;
- overflow-y:auto;
- padding:15px;
-}
-
-.message{
- padding:12px;
- margin:10px 0;
- border-radius:10px;
- max-width:90%;
- line-height:1.5;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-
-.user{
- background:#252525;
- margin-left:auto;
-}
-
-.ai{
- background:#490b0b;
- margin-right:auto;
-}
-
-footer{
- position:fixed;
- bottom:0;
- width:100%;
- padding:12px;
- background:#151515;
- display:flex;
- gap:8px;
-}
-
-input{
- flex:1;
- min-width:0;
- padding:14px;
- border:1px solid #444;
- border-radius:8px;
- background:#222;
- color:white;
-}
-
-button{
- background:#b00000;
- color:white;
- border:0;
- padding:12px;
- border-radius:8px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.app{min-height:100vh;display:flex;flex-direction:column}
+header{height:64px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line);background:#0e0e14}
+.logo{font-weight:800;letter-spacing:.5px;font-size:19px}.logo b{color:var(--red)}
+.status{margin-left:auto;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#42c982}
+main{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:24px 18px 150px}
+.welcome{margin:auto 0;text-align:center;padding:60px 10px;color:var(--muted)}
+.welcome .symbol{font-size:44px}.welcome h1{font-size:clamp(27px,5vw,40px);color:var(--text);margin:12px 0 5px}.welcome h1 span{color:var(--red)}.welcome p{margin:0}
+#chat{display:flex;flex-direction:column;gap:18px}
+.message{display:flex;gap:12px;align-items:flex-start;max-width:100%}
+.avatar{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#22222d;display:grid;place-items:center}
+.message.ai .avatar{background:#401b23}
+.bubble{min-width:0;max-width:calc(100% - 46px);padding:11px 14px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{flex-direction:row-reverse}.message.user .bubble{background:#28202a;border-radius:14px 4px 14px 14px}
+.composer-wrap{position:fixed;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(transparent,var(--bg) 25%)}
+.composer{width:min(850px,100%);margin:auto;display:flex;gap:10px;padding:9px;border:1px solid #3a3946;border-radius:16px;background:#15151d;box-shadow:0 12px 40px #0008}
+textarea{flex:1;resize:none;max-height:140px;min-height:42px;padding:10px 8px;background:transparent;color:var(--text);border:0;outline:0;font:inherit}
+button{border:0;border-radius:11px;background:var(--red);color:white;font-weight:700;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hint{text-align:center;color:#777785;font-size:11px;margin:8px 0 0}
+.error{color:#ff9ba3}
+@media(max-width:520px){header{padding:0 15px}main{padding:15px 12px 140px}.composer-wrap{padding:12px}.bubble{padding:10px 12px}}
 </style>
 </head>
-
 <body>
-
-<header>🔴 DARKMIND AI</header>
-
-<div id="chat">
- <div class="message ai">
- Welcome to Darkmind AI. How can I help you?
- </div>
+<div class="app">
+<header><div class="logo">◉ <b>DARKMIND</b> AI</div><div class="status"><span class="dot"></span> Chat ready</div></header>
+<main>
+<section class="welcome" id="welcome"><div class="symbol">◉</div><h1>Think beyond. <span>Ask DarkMind.</span></h1><p>Your AI assistant for questions, ideas, and problem-solving.</p></section>
+<section id="chat" aria-live="polite"></section>
+</main>
+<div class="composer-wrap">
+<form class="composer" id="form">
+<textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Message DarkMind AI..." required></textarea>
+<button id="sendBtn" type="submit" aria-label="Send message">Send ↑</button>
+</form>
+<p class="hint">Enter to send · Shift + Enter for a new line</p>
 </div>
-
-<footer>
-<input id="msg" placeholder="Message Darkmind...">
-<button id="sendBtn" onclick="send()">SEND</button>
-</footer>
-
+</div>
 <script>
+"use strict";
 const API_URL = "https://darkmind-ai-api.foltynfaninroblox.workers.dev/";
-
+const form = document.getElementById("form");
+const input = document.getElementById("msg");
+const button = document.getElementById("sendBtn");
 const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
 
-async function send(){
-
- const input = document.getElementById("msg");
- const button = document.getElementById("sendBtn");
-
- const message = input.value.trim();
-
- if(!message) return;
-
- addMessage(message,"user");
-
- input.value = "";
- button.disabled = true;
-
- const loading = addMessage("Thinking...","ai");
-
- try{
-
- const response = await fetch(API_URL,{
- method:"POST",
- headers:{
- "Content-Type":"application/json"
- },
- body:JSON.stringify({
- message:message
- })
- });
-
- const data = await response.json();
-
- if(!response.ok){
- throw new Error(data.error || "API request failed");
- }
-
- const answer = data.candidates?.[0]?.content?.parts
- ?.map(part => part.text || "")
- .join("\n") || "No response received.";
-
- loading.textContent = answer;
-
- }catch(error){
-
- loading.textContent = "Error: " + error.message;
-
- }finally{
-
- button.disabled = false;
-
- }
-
+function addMessage(text, role, extraClass="") {
+  welcome.hidden = true;
+  const row = document.createElement("article");
+  row.className = "message " + role;
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "You" : "AI";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + extraClass;
+  bubble.textContent = text;
+  row.append(avatar, bubble);
+  chat.append(row);
+  row.scrollIntoView({behavior:"smooth", block:"end"});
+  return bubble;
 }
 
-function addMessage(text,type){
-
- const div = document.createElement("div");
-
- div.className = "message " + type;
-
- div.textContent = text;
-
- chat.appendChild(div);
-
- chat.scrollTop = chat.scrollHeight;
-
- return div;
-
+function extractAnswer(data) {
+  if (typeof data === "string") return data;
+  const candidateText = data?.candidates?.[0]?.content?.parts
+    ?.map(part => typeof part.text === "string" ? part.text : "")
+    .filter(Boolean).join("\n");
+  return candidateText || data?.response || data?.answer || data?.text || "";
 }
 
-document.getElementById("msg").addEventListener("keydown",e=>{
- if(e.key === "Enter") send();
+async function send(message) {
+  addMessage(message, "user");
+  button.disabled = true;
+  input.disabled = true;
+  const loading = addMessage("DarkMind is thinking…", "ai");
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify({message}),
+      signal: controller.signal
+    });
+    const raw = await response.text();
+    let data;
+    try { data = raw ? JSON.parse(raw) : {}; }
+    catch { throw new Error("The AI server returned an unreadable response. Please try again."); }
+    if (!response.ok) {
+      throw new Error(data?.error?.message || data?.error || data?.message || ("Server error (" + response.status + ")"));
+    }
+    const answer = extractAnswer(data);
+    if (!answer) throw new Error("The AI server returned an empty answer. Please try again.");
+    loading.textContent = answer;
+  } catch (error) {
+    loading.classList.add("error");
+    loading.textContent = error.name === "AbortError"
+      ? "The request took too long. Please try again."
+      : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
+  } finally {
+    clearTimeout(timeout);
+    button.disabled = false;
+    input.disabled = false;
+    input.focus();
+  }
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message || button.disabled) return;
+  input.value = "";
+  input.style.height = "auto";
+  send(message);
 });
 
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 140) + "px";
+});
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
 </script>
-
 </body>
 </html>
