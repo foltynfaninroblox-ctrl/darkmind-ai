@@ -99,6 +99,48 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 @media(min-width:700px){.hero:after{content:"";position:absolute;z-index:-1;right:-250px;top:10px;width:520px;height:520px;border:1px solid #ff173e88;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff183522,transparent 55%),repeating-radial-gradient(ellipse at center,transparent 0 28px,#e814342e 29px 30px),repeating-linear-gradient(0deg,transparent 0 31px,#e8143424 32px 33px),repeating-linear-gradient(90deg,transparent 0 31px,#e8143424 32px 33px);box-shadow:inset 0 0 70px #f0183520,0 0 55px #f018352c;transform:rotate(-18deg);mask-image:radial-gradient(circle,#000 48%,transparent 72%)}}
 @media(max-width:650px){header{height:84px;padding:0 14px}.brand{font-size:clamp(19px,5vw,25px);gap:6px}.brand-mark{width:58px;height:58px;flex-basis:58px;font-size:25px}.menu{width:44px;height:44px;font-size:22px}h1{font-size:clamp(44px,11.5vw,67px);letter-spacing:-2.8px}.hero{padding-top:12px}.assistant-avatar{width:62px;height:62px;flex-basis:62px}.send{width:48px;height:48px;flex-basis:48px}}
 
+
+/* Focused, full-screen chat experience */
+.chat-screen{position:fixed;inset:0;z-index:20;background:#141414;color:#f5f5f5;display:flex;flex-direction:column;min-height:100dvh}
+.chat-screen[hidden]{display:none}
+.chat-topbar{height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#141414}
+.chat-icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#e9e9e9;font-size:25px;font-weight:400;display:grid;place-items:center}
+.chat-icon-btn:active{background:#292929}
+.chat-new-btn{font-size:29px;color:#ff6b78}
+.chat-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:22px 18px 26px}
+.chat-empty{margin:auto;max-width:540px;width:100%;text-align:center;padding:32px 8px 46px}
+.chat-empty-mark{font-size:66px;line-height:1;color:#ff786d;text-shadow:0 0 28px #ff786d55;animation:markPulse 2.8s ease-in-out infinite}
+.chat-empty h2{font:500 clamp(27px,6vw,34px)/1.2 Georgia,serif;letter-spacing:-.8px;margin:22px 0 10px;color:#f3f0ee}
+.chat-empty p{color:#a7a4a2;font-size:15px;line-height:1.6;max-width:390px;margin:0 auto}
+.prompt-suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.prompt-suggestions button,.quick-menu button{border:1px solid #393939;border-radius:99px;background:#202020;color:#d8d8d8;padding:9px 13px;font-size:13px;font-weight:500}
+.prompt-suggestions button:active,.quick-menu button:active{background:#383838}
+.chat-thread{width:min(760px,100%);margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.chat-thread:empty{display:none}
+.chat-thread .message{width:100%}
+.chat-thread .bubble{font-size:15px;line-height:1.65}
+.chat-thread .message.user .avatar{display:none}
+.chat-thread .message.user .bubble{max-width:88%;background:#292929;border:1px solid #383838;border-radius:20px 20px 5px 20px;padding:13px 16px}
+.chat-thread .message.ai .avatar{border-radius:50%;background:#30201f;color:#ff9a8e}
+.chat-thread .message.ai .bubble{background:transparent;border:0;padding:5px 2px;max-width:calc(100% - 48px)}
+.chat-compose-area{width:min(760px,calc(100% - 28px));margin:0 auto;padding:10px 0 max(12px,env(safe-area-inset-bottom));position:relative}
+.chat-composer{width:100%;min-height:68px;border:1px solid #414141;border-radius:27px;background:#242424;padding:8px 10px;gap:9px;box-shadow:0 4px 24px #0005}
+.chat-composer:focus-within{border-color:#666;box-shadow:0 0 0 2px #ffffff0b}
+.chat-composer textarea{min-height:42px;max-height:130px;padding:11px 3px;color:#f5f5f5;font-size:15px}
+.chat-composer textarea::placeholder{color:#aaa}
+.chat-composer .send{width:48px;height:48px;flex-basis:48px;background:#f2f0ed;color:#171717;box-shadow:none;font-size:20px}
+.plus-btn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#333;color:#f3f3f3;font-size:27px;font-weight:400}
+.chat-disclaimer{text-align:center;color:#777;font-size:10px;margin:8px 0 0}
+.chat-drawer{position:absolute;z-index:3;top:58px;left:14px;width:min(270px,calc(100vw - 28px));padding:10px;border:1px solid #3a3a3a;border-radius:16px;background:#202020;box-shadow:0 16px 40px #0009}
+.chat-drawer[hidden],.quick-menu[hidden]{display:none}
+.chat-drawer button{display:block;width:100%;text-align:left;padding:13px;border-radius:10px;background:transparent;color:#eee;font-weight:600}
+.chat-drawer button:active{background:#333}
+.drawer-label{padding:15px 13px 8px;color:#858585;font-size:10px;letter-spacing:1.5px}
+.quick-menu{position:absolute;bottom:calc(100% - 2px);left:0;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #3c3c3c;border-radius:15px;background:#222;box-shadow:0 10px 30px #0008}
+.quick-menu button{border:0;border-radius:9px;text-align:left}
+@keyframes markPulse{0%,100%{transform:rotate(0) scale(1);opacity:.9}50%{transform:rotate(18deg) scale(1.08);opacity:1}}
+@media(max-width:600px){.chat-topbar{height:58px;flex-basis:58px;padding:0 14px}.chat-scroll{padding:8px 14px 20px}.chat-empty{padding:25px 4px 38px}.chat-empty-mark{font-size:62px}.chat-empty h2{margin-top:18px}.prompt-suggestions{gap:7px}.prompt-suggestions button{font-size:12px;padding:8px 11px}.chat-compose-area{width:calc(100% - 24px)}.chat-composer{min-height:64px;border-radius:25px}.chat-disclaimer{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -110,7 +152,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 <div class="eyebrow"><span class="pulse"></span> Next-Gen AI for Hackers & Developers</div>
 <h1>DarkMind <span class="accent">AI. Build. Hack. Create.</span></h1>
 <p>The ultimate AI assistant for Roblox scripting, coding, and more. Get powerful scripts, explore new possibilities, and stay ahead.</p>
-<div class="actions"><button class="cta" type="button" onclick="document.getElementById('msg').focus();document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">⚡ Start Chatting&nbsp; →</button><a class="cta secondary" href="#features">⌘ &nbsp;View Features</a></div>
+<div class="actions"><button class="cta" id="startChatBtn" type="button">⚡ Start Chatting&nbsp; →</button><a class="cta secondary" href="#features">⌘ &nbsp;View Features</a></div>
 </section>
 <section class="features" id="features" aria-label="Features">
 <div class="feature"><strong>◇</strong><span>Secure<br>&amp; Private</span></div>
@@ -124,17 +166,107 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 </section>
 <p class="powered">Powered by <b>DarkMind AI</b></p>
 </main>
+
+<section class="chat-screen" id="chatScreen" hidden aria-label="DarkMind AI chat">
+  <div class="chat-topbar">
+    <button class="chat-icon-btn" id="chatMenuBtn" type="button" aria-label="Open chat menu">☰</button>
+    <button class="chat-icon-btn chat-new-btn" id="newChatBtn" type="button" aria-label="Start a new chat">✺</button>
+  </div>
+  <nav class="chat-drawer" id="chatDrawer" hidden aria-label="Chat navigation">
+    <button type="button" id="homeBtn">⌂ &nbsp;Home</button>
+    <button type="button" id="drawerNewChatBtn">＋ &nbsp;New chat</button>
+    <div class="drawer-label">DARKMIND AI</div>
+  </nav>
+  <div class="chat-scroll" id="chatScroll">
+    <div class="chat-empty" id="chatEmpty">
+      <div class="chat-empty-mark">✺</div>
+      <h2>Let's build something.</h2>
+      <p>Ask DarkMind AI to write a Roblox script, debug code, or bring an idea to life.</p>
+      <div class="prompt-suggestions">
+        <button type="button" data-prompt="Make me a Roblox Lua script">Make a Roblox script</button>
+        <button type="button" data-prompt="Help me debug my code">Debug my code</button>
+        <button type="button" data-prompt="Build a simple web app">Build a web app</button>
+      </div>
+    </div>
+    <div class="chat-thread" id="chatMessages"></div>
+  </div>
+  <div class="chat-compose-area">
+    <div class="quick-menu" id="quickMenu" hidden>
+      <button type="button" data-prompt="Make me a Roblox Lua script">Roblox script</button>
+      <button type="button" data-prompt="Explain this code step by step">Explain code</button>
+      <button type="button" data-prompt="Help me fix an error">Fix an error</button>
+    </div>
+    <form class="composer chat-composer" id="form">
+      <button class="plus-btn" id="plusBtn" type="button" aria-label="Show prompt shortcuts">＋</button>
+      <textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Message DarkMind AI..." required></textarea>
+      <button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <p class="chat-disclaimer">DarkMind AI can make mistakes. Check important code before using it.</p>
+  </div>
+</section>
+
 <div class="composer-wrap">
-<form class="composer" id="form">
-<textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Type your request..." required></textarea>
-<button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
-</form>
-<p class="hint">Enter to send · Shift + Enter for a new line</p>
+
 </div>
 </div>
 <script>
 "use strict";
 const API_URL = "https://darkmind-ai-api.foltynfaninroblox.workers.dev/";
+
+const startChatBtn = document.getElementById("startChatBtn");
+const chatScreen = document.getElementById("chatScreen");
+const chatMessages = document.getElementById("chatMessages");
+const chatEmpty = document.getElementById("chatEmpty");
+const chatDrawer = document.getElementById("chatDrawer");
+const chatMenuBtn = document.getElementById("chatMenuBtn");
+const homeBtn = document.getElementById("homeBtn");
+const newChatBtn = document.getElementById("newChatBtn");
+const drawerNewChatBtn = document.getElementById("drawerNewChatBtn");
+const plusBtn = document.getElementById("plusBtn");
+const quickMenu = document.getElementById("quickMenu");
+const originalChat = document.getElementById("chat");
+chatMessages.append(originalChat);
+function openChat() {
+  chatScreen.hidden = false;
+  document.querySelector("header").style.display = "none";
+  document.querySelector("main").style.display = "none";
+  document.querySelector(".powered").style.display = "none";
+  document.querySelector(".composer-wrap").style.display = "none";
+  document.body.style.overflow = "hidden";
+  input.focus();
+}
+function closeChat() {
+  chatScreen.hidden = true;
+  document.querySelector("header").style.display = "";
+  document.querySelector("main").style.display = "";
+  document.querySelector(".powered").style.display = "";
+  document.querySelector(".composer-wrap").style.display = "";
+  document.body.style.overflow = "";
+  chatDrawer.hidden = true;
+  quickMenu.hidden = true;
+}
+function resetChat() {
+  chat.replaceChildren();
+  chatEmpty.hidden = false;
+  chatDrawer.hidden = true;
+  quickMenu.hidden = true;
+  input.value = "";
+  input.style.height = "auto";
+  input.focus();
+}
+startChatBtn.addEventListener("click", openChat);
+chatMenuBtn.addEventListener("click", () => { chatDrawer.hidden = !chatDrawer.hidden; });
+homeBtn.addEventListener("click", closeChat);
+newChatBtn.addEventListener("click", resetChat);
+drawerNewChatBtn.addEventListener("click", resetChat);
+plusBtn.addEventListener("click", () => { quickMenu.hidden = !quickMenu.hidden; });
+document.querySelectorAll("[data-prompt]").forEach(item => item.addEventListener("click", () => {
+  input.value = item.dataset.prompt || "";
+  input.dispatchEvent(new Event("input", {bubbles:true}));
+  quickMenu.hidden = true;
+  input.focus();
+}));
+
 const form = document.getElementById("form");
 const input = document.getElementById("msg");
 const button = document.getElementById("sendBtn");
@@ -235,6 +367,7 @@ function extractAnswer(data) {
 }
 
 async function send(message) {
+  chatEmpty.hidden = true;
   addMessage(message, "user");
   button.disabled = true;
   input.disabled = true;
