@@ -85,26 +85,60 @@ async function send(message) {
   addMessage(message, "user");
   button.disabled = true;
   input.disabled = true;
-  const loading = addMessage("DarkMind is thinking…", "ai");
+  const loading = addMessage("", "ai");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
+  let received = "";
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      headers: {"Content-Type":"application/json", "Accept":"text/event-stream"},
       body: JSON.stringify({message}),
       signal: controller.signal
     });
-    const raw = await response.text();
-    let data;
-    try { data = raw ? JSON.parse(raw) : {}; }
-    catch { throw new Error("The AI server returned an unreadable response. Please try again."); }
+
     if (!response.ok) {
+      const raw = await response.text();
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch {}
       throw new Error(data?.error?.message || data?.error || data?.message || ("Server error (" + response.status + ")"));
     }
-    const answer = extractAnswer(data);
-    if (!answer) throw new Error("The AI server returned an empty answer. Please try again.");
-    loading.textContent = answer;
+
+    if (!response.body) throw new Error("Streaming is not supported by this browser.");
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    function processEvent(block) {
+      const lines = block.split(/\r?\n/);
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") continue;
+        let data;
+        try { data = JSON.parse(raw); } catch { continue; }
+        if (data?.error) throw new Error(data.error.message || "The AI provider returned an error.");
+        const piece = data?.candidates?.[0]?.content?.parts
+          ?.map(part => typeof part.text === "string" ? part.text : "")
+          .filter(Boolean).join("");
+        if (piece) {
+          received += piece;
+          loading.textContent = received;
+        }
+      }
+    }
+
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, {stream:true});
+      const events = buffer.split(/\r?\n\r?\n/);
+      buffer = events.pop() || "";
+      for (const eventBlock of events) processEvent(eventBlock);
+    }
+    buffer += decoder.decode();
+    if (buffer.trim()) processEvent(buffer);
+    if (!received) throw new Error("The AI returned an empty response. Please try again.");
   } catch (error) {
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError"
