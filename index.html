@@ -30,7 +30,13 @@ button{border:0;border-radius:11px;background:var(--red);color:white;font-weight
 button:disabled{opacity:.5;cursor:not-allowed}
 .hint{text-align:center;color:#777785;font-size:11px;margin:8px 0 0}
 .error{color:#ff9ba3}
-@media(max-width:520px){header{padding:0 15px}main{padding:15px 12px 140px}.composer-wrap{padding:12px}.bubble{padding:10px 12px}}
+
+.code-card{margin:10px 0;border:1px solid #3b3948;border-radius:10px;overflow:hidden;background:#09090e;max-width:100%}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:#1c1b25;color:#c9c7d4;font-size:12px}
+.code-actions{display:flex;gap:7px}.code-actions button{padding:6px 10px;font-size:11px;border-radius:7px}
+.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f0eaf4;white-space:pre}
+.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}.message.ai .bubble{width:100%}
+\n@media(max-width:520px){header{padding:0 15px}main{padding:15px 12px 140px}.composer-wrap{padding:12px}.bubble{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -71,6 +77,62 @@ function addMessage(text, role, extraClass="") {
   chat.append(row);
   row.scrollIntoView({behavior:"smooth", block:"end"});
   return bubble;
+}
+
+function renderAssistantResponse(target, text) {
+  target.replaceChildren();
+  const parts = text.split(/```/);
+  parts.forEach((part, index) => {
+    if (index % 2 === 0) {
+      if (part) {
+        const paragraph = document.createElement("div");
+        paragraph.className = "answer-text";
+        paragraph.textContent = part;
+        target.append(paragraph);
+      }
+      return;
+    }
+    const newline = part.indexOf("\\n");
+    const firstLine = newline < 0 ? "" : part.slice(0, newline).trim();
+    const language = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine) ? firstLine : "code";
+    const codeText = firstLine === "code" || language === "code" ? part : (newline < 0 ? part : part.slice(newline + 1));
+    const card = document.createElement("section");
+    card.className = "code-card";
+    const head = document.createElement("div");
+    head.className = "code-head";
+    const label = document.createElement("span");
+    label.textContent = language.toUpperCase();
+    const actions = document.createElement("div");
+    actions.className = "code-actions";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Copy";
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeText); copy.textContent = "Copied!"; }
+      catch { copy.textContent = "Select code to copy"; }
+      setTimeout(() => copy.textContent = "Copy", 1600);
+    });
+    actions.append(copy);
+    if (language.toLowerCase() === "lua") {
+      const download = document.createElement("button");
+      download.type = "button";
+      download.textContent = "Download .lua";
+      download.addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([codeText], {type:"text/plain"}));
+        const link = document.createElement("a");
+        link.href = url; link.download = "darkmind-script.lua"; link.click();
+        URL.revokeObjectURL(url);
+      });
+      actions.append(download);
+    }
+    head.append(label, actions);
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.textContent = codeText;
+    pre.append(code);
+    card.append(head, pre);
+    target.append(card);
+  });
 }
 
 function extractAnswer(data) {
@@ -147,6 +209,7 @@ async function send(message) {
     if (buffer.trim()) processEvent(buffer);
     if (!received) throw new Error("The AI returned an empty response. Please try again.");
     }
+    renderAssistantResponse(loading, received);
   } catch (error) {
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError"
