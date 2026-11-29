@@ -1,8 +1,12 @@
 "use strict";
 
 module.exports = async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
     return res.status(204).end();
@@ -14,26 +18,52 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    if (typeof body.message !== "string" || !body.message.trim()) {
+      return res.status(400).json({ error: "Please enter a message." });
+    }
+
     const upstream = await fetch("https://darkmind-ai-api.foltynfaninroblox.workers.dev/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Accept": "text/event-stream"
       },
-      body: JSON.stringify(req.body || {}),
-      signal: AbortSignal.timeout(110000)
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(105000),
+      cache: "no-store"
     });
 
-    res.statusCode = upstream.status;
+    // Preserve useful provider errors as JSON instead of returning a generic 500.
+    if (!upstream.ok) {
+      const raw = await upstream.text().catch(() => "");
+      let detail = raw;
+      try {
+        const parsed = raw ? JSON.parse(raw) : {};
+        detail = parsed.error?.message || parsed.error || parsed.message || raw;
+      } catch {}
+      const status = upstream.status >= 500 ? 502 : upstream.status;
+      console.error("DarkMind upstream error", {
+        status: upstream.status,
+        detail: String(detail).slice(0, 1000)
+      });
+      return res.status(status).json({
+        error: String(detail || "The AI service is temporarily unavailable.").slice(0, 1000),
+        upstreamStatus: upstream.status
+      });
+    }
+
+    if (!upstream.body) {
+      console.error("DarkMind upstream returned no response body.");
+      return res.status(502).json({ error: "The AI service returned an empty response stream." });
+    }
+
+    res.statusCode = 200;
     res.setHeader("Content-Type", upstream.headers.get("content-type") || "text/event-stream; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("X-Accel-Buffering", "no");
-    res.setHeader("Connection", "keep-alive");
+    res.setHeader("Access-Control-Allow-Origin", "*");
 
-    if (!upstream.body) return res.end();
-
-    // Forward the Web ReadableStream directly. Avoid Readable.fromWeb(), which
-    // can fail on older or mismatched Node runtimes and turn chat requests into 500s.
     const reader = upstream.body.getReader();
     try {
       while (true) {
@@ -41,24 +71,26 @@ module.exports = async function handler(req, res) {
         if (done) break;
         if (value && value.length) {
           if (!res.write(Buffer.from(value))) {
-            await new Promise(resolve => res.once("drain", resolve));
+            await new Promise((resolve, reject) => {
+              res.once("drain", resolve);
+              res.once("error", reject);
+            });
           }
         }
       }
-      res.end();
+      return res.end();
     } finally {
       reader.releaseLock();
     }
   } catch (error) {
-    if (!res.headersSent) {
-      const timedOut = error && (error.name === "TimeoutError" || error.name === "AbortError");
-      return res.status(timedOut ? 504 : 502).json({
-        error: timedOut
-          ? "The AI server timed out. Please try again."
-          : "The AI server could not be reached. Please try again."
-      });
-    }
-    res.end();
+    const timedOut = error && (error.name === "TimeoutError" || error.name === "AbortError");
+    console.error("DarkMind API route failed:", error && (error.stack || error.message || error));
+    if (res.headersSent) return res.end();
+    return res.status(timedOut ? 504 : 502).json({
+      error: timedOut
+        ? "The AI server timed out. Please try again."
+        : "The AI server could not be reached. Please try again."
+    });
   }
 };
 
