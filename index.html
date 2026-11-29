@@ -505,7 +505,7 @@ async function send(message) {
   try {
     const response = await fetch(API_URL, {
       method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"text/event-stream"},
+      headers:{"Content-Type":"text/plain;charset=UTF-8","Accept":"text/event-stream"},
       body:JSON.stringify({message,history}),
       signal:controller.signal,
       cache:"no-store"
