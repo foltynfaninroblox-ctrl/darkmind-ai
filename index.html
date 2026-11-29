@@ -104,7 +104,14 @@ async function send(message) {
       throw new Error(data?.error?.message || data?.error || data?.message || ("Server error (" + response.status + ")"));
     }
 
-    if (!response.body) throw new Error("Streaming is not supported by this browser.");
+    if (response.headers.get("content-type")?.includes("application/json")) {
+      const data = await response.json();
+      const answer = extractAnswer(data);
+      if (!answer) throw new Error(data?.error?.message || data?.error || "The AI returned an empty response.");
+      loading.textContent = answer;
+      received = answer;
+    } else {
+    if (!response.body) throw new Error("The server returned no response body.");
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -139,6 +146,7 @@ async function send(message) {
     buffer += decoder.decode();
     if (buffer.trim()) processEvent(buffer);
     if (!received) throw new Error("The AI returned an empty response. Please try again.");
+    }
   } catch (error) {
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError"
