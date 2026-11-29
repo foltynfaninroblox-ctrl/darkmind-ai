@@ -68,7 +68,7 @@ button{border:0;color:white;font-weight:750;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .hint{text-align:center;color:#85777d;font-size:11px;margin:7px 0 0}
 .error{color:#ff9ba3}
-.powered{text-align:center;color:#8f8186;font-size:13px;margin:28px 0 0}
+.powered{text-align:center;color:#8f8186;font-size:13px;margin:28px 0 0}.creator-credit{display:inline-block;margin-top:7px;color:#8d8588;font-size:11px;letter-spacing:.25px}.creator-credit b{color:#ff8293;font-weight:700}
 .powered b{color:#f5e9ed}
 @media(min-width:900px){.hero:after{content:"";position:absolute;z-index:-1;right:-240px;top:10px;width:540px;height:540px;border:1px solid #9c152a55;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 35px,#8c132322 36px 37px),repeating-linear-gradient(0deg,transparent 0 38px,#8c132322 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#8c132322 39px 40px);box-shadow:inset 0 0 70px #f0183510,0 0 70px #f0183510}}
 @media(max-width:650px){header{height:84px;padding:0 16px;border-radius:0 0 20px 20px}.brand{font-size:clamp(18px,5vw,24px);gap:9px;letter-spacing:-.7px}.brand:after{width:9px;height:9px;box-shadow:0 0 0 3px #f0183522,0 0 14px #ff2443}.brand-mark{width:46px;height:46px;border-radius:15px;font-size:25px}.menu{width:46px;height:46px;border-radius:14px;font-size:23px}main{padding:35px 18px 170px}.hero{padding:10px 0 25px}h1{font-size:clamp(45px,12vw,67px);letter-spacing:-2.8px;margin:28px 0 19px}.hero p{font-size:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:0 12px;min-height:54px;font-size:14px}.features{margin:34px 0 35px}.feature{padding:14px 5px}.feature strong{font-size:21px}.feature span{font-size:12px}.assistant{padding:18px 14px;border-radius:21px}.assistant-avatar{width:52px;height:52px;flex-basis:52px}.assistant-title{font-size:19px}.tagline{font-size:13px}.intro{padding:14px;font-size:14px}.composer-wrap{padding:10px 12px 13px}.hint{font-size:10px}}
@@ -130,7 +130,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 .chat-composer textarea::placeholder{color:#aaa}
 .chat-composer .send{width:48px;height:48px;flex-basis:48px;background:#f2f0ed;color:#171717;box-shadow:none;font-size:20px}
 .plus-btn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#333;color:#f3f3f3;font-size:27px;font-weight:400}
-.chat-disclaimer{text-align:center;color:#777;font-size:10px;margin:8px 0 0}
+.chat-disclaimer{text-align:center;color:#777;font-size:10px;margin:8px 0 0}.chat-disclaimer .creator-credit{color:#888;font-size:10px}.chat-disclaimer .creator-credit b{color:#ff8293}
 .chat-drawer{position:absolute;z-index:3;top:58px;left:14px;width:min(270px,calc(100vw - 28px));padding:10px;border:1px solid #3a3a3a;border-radius:16px;background:#202020;box-shadow:0 16px 40px #0009}
 .chat-drawer[hidden],.quick-menu[hidden]{display:none}
 .chat-drawer button{display:block;width:100%;text-align:left;padding:13px;border-radius:10px;background:transparent;color:#eee;font-weight:600}
@@ -164,7 +164,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 <div class="intro" id="welcome">Ask me anything — from Roblox scripts to coding, and I'll handle it. 🚀</div>
 <section id="chat" aria-live="polite"></section>
 </section>
-<p class="powered">Powered by <b>DarkMind AI</b></p>
+<p class="powered">Powered by <b>DarkMind AI</b><br><span class="creator-credit">Made with ♥ by <b>Ivan James Espino</b></span></p>
 </main>
 
 <section class="chat-screen" id="chatScreen" hidden aria-label="DarkMind AI chat">
@@ -201,7 +201,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
       <textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Message DarkMind AI..." required></textarea>
       <button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
     </form>
-    <p class="chat-disclaimer">DarkMind AI can make mistakes. Check important code before using it.</p>
+    <p class="chat-disclaimer">DarkMind AI can make mistakes. Check important code before using it.<br><span class="creator-credit">Made by <b>Ivan James Espino</b></span></p>
   </div>
 </section>
 
