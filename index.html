@@ -499,7 +499,7 @@ async function send(message) {
   const history = conversationHistory.slice(-12);
   let received = "";
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 40000);
+  const timeout = setTimeout(() => controller.abort(), 65000);
 
   try {
     const response = await fetch(API_URL, {
