@@ -141,6 +141,54 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 @keyframes markPulse{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 12px #ff173944)}50%{transform:translateY(-4px) scale(1.045);filter:drop-shadow(0 0 25px #ff1739aa)}}
 @media(max-width:600px){.chat-topbar{height:58px;flex-basis:58px;padding:0 14px}.chat-scroll{padding:8px 14px 20px}.chat-empty{padding:25px 4px 38px}.chat-empty-mark{font-size:62px}.chat-empty h2{margin-top:18px}.prompt-suggestions{gap:7px}.prompt-suggestions button{font-size:12px;padding:8px 11px}.chat-compose-area{width:calc(100% - 24px)}.chat-composer{min-height:64px;border-radius:25px}.chat-disclaimer{font-size:9px}}
 
+
+/* DarkMind performance, accessibility and mobile polish */
+.chat-screen{background:radial-gradient(ellipse at 50% 0%,#300710 0%,#171012 34%,#090809 78%);height:100dvh;min-height:100dvh}
+.chat-topbar{border-bottom:1px solid #3b111b;background:#0d080a;box-shadow:0 5px 22px #0007}
+.chat-topbar:after{content:"DarkMind AI";font-weight:850;font-size:16px;letter-spacing:-.35px;color:#f5eef0;margin-right:auto;margin-left:10px}
+.chat-new-btn{color:#ff405b;text-shadow:0 0 15px #ff1739}
+.chat-empty-mark{filter:drop-shadow(0 0 20px #f0183580)}
+.chat-empty h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:750;letter-spacing:-1.1px}
+.chat-empty p{color:#b7a8ad}
+.prompt-suggestions button{border-color:#55202b;background:linear-gradient(145deg,#241015,#160c0f);color:#f0dfe4;transition:transform .16s,border-color .16s,box-shadow .16s}
+.prompt-suggestions button:hover{border-color:#ed2444;box-shadow:0 0 16px #f0183525;transform:translateY(-1px)}
+.chat-thread .message.ai .bubble{border-left:2px solid #a91b34;padding:6px 4px 6px 13px}
+.chat-thread .message.ai .avatar{box-shadow:0 0 18px #f0183550}
+.chat-composer{border-color:#67202e;background:linear-gradient(145deg,#211014,#171012);box-shadow:0 8px 30px #0009,0 0 20px #f0183512}
+.chat-composer:focus-within{border-color:#e42a49;box-shadow:0 0 0 3px #f0183520,0 8px 30px #0009}
+.chat-composer .send{background:linear-gradient(145deg,#ff4058,#d9002d);color:white;box-shadow:0 0 18px #f0183545}
+.plus-btn{background:#35131c;color:#ffb1bd;border:1px solid #64202e}
+.chat-disclaimer .creator-credit b{color:#ff536c}
+.code-card{border-color:#682333;box-shadow:0 8px 24px #0005}
+.code-head{background:linear-gradient(90deg,#2a1017,#1b0d11);border-bottom:1px solid #4a1b27}
+.code-actions button{background:#35131c;color:#ffd9df;border:1px solid #6a2634}
+.code-actions button:hover{background:#571625}
+.code-card pre{scrollbar-color:#713044 #110b0e;overscroll-behavior-x:contain}
+.fix-code-btn{background:linear-gradient(110deg,#ed1738,#a90c28)!important;color:#fff!important;border-color:#ff4965!important}
+.message.ai .bubble.error{border-left-color:#ff4058;color:#ffabb5}
+.message.ai .bubble.error button{display:inline-flex;margin:10px 8px 0 0;padding:8px 12px;border-radius:9px;background:#3a111b;color:#ffdce1;border:1px solid #8c263b}
+.chat-scroll{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5a202d transparent}
+.chat-compose-area{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+button:focus-visible,textarea:focus-visible{outline:2px solid #ff536c;outline-offset:3px}
+@media(max-width:600px){
+ .chat-screen{height:100dvh;min-height:100dvh}
+ .chat-topbar{padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top));flex-basis:calc(58px + env(safe-area-inset-top))}
+ .chat-scroll{padding:12px 13px 16px}
+ .chat-empty{padding:18px 2px 28px}
+ .chat-empty-mark{width:76px;height:76px}
+ .chat-empty h2{font-size:28px}
+ .chat-empty p{font-size:14px}
+ .chat-thread .bubble{font-size:14px;line-height:1.6}
+ .code-card pre{font-size:12px;padding:12px}
+ .code-actions{flex-wrap:wrap;justify-content:flex-end}
+ .code-actions button{font-size:10px;padding:6px 8px}
+ .chat-compose-area{width:calc(100% - 18px);padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ .chat-composer{min-height:62px;padding:7px 8px 7px 11px}
+ .chat-composer textarea{font-size:16px;line-height:1.4}
+ .chat-disclaimer{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -357,23 +405,41 @@ function renderAssistantResponse(target, text) {
     copy.type = "button";
     copy.textContent = "Copy";
     copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(codeText); copy.textContent = "Copied!"; }
-      catch { copy.textContent = "Select code to copy"; }
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(codeText);
+        else {
+          const helper = document.createElement("textarea");
+          helper.value = codeText; helper.style.position = "fixed"; helper.style.opacity = "0";
+          document.body.append(helper); helper.select();
+          if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+          helper.remove();
+        }
+        copy.textContent = "Copied!";
+      } catch { copy.textContent = "Select code to copy"; }
       setTimeout(() => copy.textContent = "Copy", 1600);
     });
     actions.append(copy);
-    if (language.toLowerCase() === "lua") {
-      const download = document.createElement("button");
-      download.type = "button";
-      download.textContent = "Download .lua";
-      download.addEventListener("click", () => {
-        const url = URL.createObjectURL(new Blob([codeText], {type:"text/plain"}));
-        const link = document.createElement("a");
-        link.href = url; link.download = "darkmind-script.lua"; link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-      actions.append(download);
-    }
+    const extensions = {lua:"lua",luau:"luau",python:"py",py:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",tsx:"tsx",jsx:"jsx",html:"html",css:"css",scss:"scss",json:"json",java:"java",kotlin:"kt",swift:"swift",c:"c",cpp:"cpp",csharp:"cs",cs:"cs",go:"go",golang:"go",rust:"rs",rs:"rs",php:"php",ruby:"rb",rb:"rb",bash:"sh",sh:"sh",shell:"sh",sql:"sql",yaml:"yml",yml:"yml",xml:"xml",dart:"dart",r:"r",scala:"scala",perl:"pl",pl:"pl",haskell:"hs",hs:"hs",elixir:"ex",ex:"ex",vue:"vue",svelte:"svelte",dockerfile:"dockerfile",makefile:"makefile",graphql:"graphql",toml:"toml",markdown:"md",md:"md"};
+    const extension = extensions[language.toLowerCase()] || "txt";
+    const download = document.createElement("button");
+    download.type = "button";
+    download.textContent = "Download ." + extension;
+    download.addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([codeText], {type:"text/plain;charset=utf-8"}));
+      const link = document.createElement("a");
+      link.href = url; link.download = "darkmind-code." + extension; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    actions.append(download);
+    const fix = document.createElement("button");
+    fix.type = "button";
+    fix.className = "fix-code-btn";
+    fix.textContent = "Fix with AI";
+    fix.addEventListener("click", () => {
+      const request = "Review and fix this " + language + " code. Find syntax errors, runtime issues, logic bugs, and security problems. Return the complete corrected code in one fenced code block, explain the important fixes briefly, and do not omit any working parts.\n\n" + String.fromCharCode(96,96,96) + language + "\n" + codeText + "\n" + String.fromCharCode(96,96,96);
+      send(request);
+    });
+    actions.append(fix);
     head.append(label, actions);
     const pre = document.createElement("pre");
     const code = document.createElement("code");
@@ -454,6 +520,11 @@ async function send(message) {
   } catch (error) {
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError" ? "The request took too long. Please try again." : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Retry";
+    retry.addEventListener("click", () => send(message));
+    loading.append(retry);
   } finally {
     clearTimeout(timeout);
     button.disabled = false;
