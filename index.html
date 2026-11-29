@@ -3,53 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090d">
-<title>DarkMind AI</title>
+<meta name="theme-color" content="#090506">
+<meta name="description" content="DarkMind AI — your AI assistant for Roblox scripting, coding, and creative problem-solving.">
+<title>DarkMind AI — Build. Hack. Create.</title>
 <style>
-:root{color-scheme:dark;--bg:#09090d;--panel:#121219;--line:#292936;--red:#f04452;--text:#f5f5f7;--muted:#a1a1b0}
+:root{color-scheme:dark;--bg:#090506;--panel:#13090b;--panel2:#1b0b0e;--line:#4a171f;--red:#f01835;--red2:#ff4055;--text:#faf7f8;--muted:#aaa0a4;--glow:0 0 34px #f0183526}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-.app{min-height:100vh;display:flex;flex-direction:column}
-header{height:64px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line);background:#0e0e14}
-.logo{font-weight:800;letter-spacing:.5px;font-size:19px}.logo b{color:var(--red)}
-.status{margin-left:auto;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}
-.dot{width:8px;height:8px;border-radius:50%;background:#42c982}
-main{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:24px 18px 150px}
-.welcome{margin:auto 0;text-align:center;padding:60px 10px;color:var(--muted)}
-.welcome .symbol{font-size:44px}.welcome h1{font-size:clamp(27px,5vw,40px);color:var(--text);margin:12px 0 5px}.welcome h1 span{color:var(--red)}.welcome p{margin:0}
-#chat{display:flex;flex-direction:column;gap:18px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 25%,#31080e66,transparent 42%),linear-gradient(135deg,#090506,#100608 58%,#080405);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#64121b 1px,transparent 1px),linear-gradient(90deg,#64121b 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+button,textarea{font:inherit}
+.app{position:relative;min-height:100vh;overflow:hidden}
+header{height:94px;max-width:1240px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #4a171f66}
+.brand{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:850;letter-spacing:-.8px}
+.brand-mark{width:48px;height:48px;border:1px solid #8e1426;border-radius:16px;display:grid;place-items:center;color:#ff314b;background:linear-gradient(145deg,#2b090e,#100507);box-shadow:var(--glow);font-size:26px}
+.brand b{color:var(--red2)}
+.menu{width:48px;height:48px;border:1px solid #4a171f;border-radius:14px;background:#16090c;color:white;font-size:25px}
+main{max-width:1240px;margin:auto;padding:54px 34px 180px}
+.hero{position:relative;max-width:900px;padding:22px 0 38px}
+.eyebrow{display:inline-flex;align-items:center;gap:11px;border:1px solid #57202a;border-radius:99px;background:#17090d;padding:9px 17px;color:#d6c5ca;font-size:14px}
+.pulse{width:10px;height:10px;background:var(--red);border-radius:50%;box-shadow:0 0 14px var(--red)}
+h1{font-size:clamp(48px,8vw,92px);line-height:.99;letter-spacing:-5px;margin:35px 0 24px;font-weight:850}
+h1 .accent{display:block;background:linear-gradient(90deg,#ffb2bb,#f01835 65%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:730px;color:#b9adb1;font-size:clamp(17px,2.1vw,23px);line-height:1.7;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.cta{min-height:58px;padding:0 27px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-weight:750;border:1px solid var(--red);background:linear-gradient(110deg,#f01835,#c90c29);color:white;box-shadow:0 12px 35px #f0183530;cursor:pointer}
+.cta.secondary{background:#10080a;border-color:#8e1b2d;box-shadow:none}
+.features{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;margin:52px 0 54px;border:1px solid #4a171f88;border-radius:18px;background:#100709a8}
+.feature{text-align:center;padding:19px 12px;color:#c7b9be}
+.feature+.feature{border-left:1px solid #54202a}
+.feature strong{display:block;color:#ff2946;font-size:25px;margin-bottom:3px}
+.feature span{font-size:14px}
+.assistant{border:1px solid #75202f;border-radius:26px;background:linear-gradient(145deg,#18090d,#0f0709 70%);box-shadow:var(--glow);padding:28px;max-width:980px}
+.assistant-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.assistant-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;border:1px solid #9d1a30;background:radial-gradient(circle,#4a0c18,#14070a 70%);color:#ff314b;font-size:31px;box-shadow:0 0 25px #f018352e}
+.assistant-title{font-size:23px;font-weight:800}
+.version{display:inline-block;margin-left:8px;padding:3px 11px;border-radius:99px;background:#5a0c1b;color:#ff9aaa;font-size:12px;vertical-align:middle}
+.tagline{color:var(--muted);font-size:15px}
+.intro{border:1px solid #64202c;border-radius:16px;background:#210d12;padding:18px 20px;margin:0 0 22px;color:#e9dfe2}
+.intro:before{content:"";display:block;width:4px;position:absolute}
+#chat{display:flex;flex-direction:column;gap:18px;margin:22px 0}
 .message{display:flex;gap:12px;align-items:flex-start;max-width:100%}
-.avatar{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#22222d;display:grid;place-items:center}
-.message.ai .avatar{background:#401b23}
-.bubble{min-width:0;max-width:calc(100% - 46px);padding:11px 14px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere}
-.message.user{flex-direction:row-reverse}.message.user .bubble{background:#28202a;border-radius:14px 4px 14px 14px}
-.composer-wrap{position:fixed;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(transparent,var(--bg) 25%)}
-.composer{width:min(850px,100%);margin:auto;display:flex;gap:10px;padding:9px;border:1px solid #3a3946;border-radius:16px;background:#15151d;box-shadow:0 12px 40px #0008}
-textarea{flex:1;resize:none;max-height:140px;min-height:42px;padding:10px 8px;background:transparent;color:var(--text);border:0;outline:0;font:inherit}
-button{border:0;border-radius:11px;background:var(--red);color:white;font-weight:700;padding:0 18px;cursor:pointer}
+.avatar{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#272027;display:grid;place-items:center;font-size:12px;color:#eee}
+.message.ai .avatar{background:#48101d;color:#ff8192}
+.bubble{min-width:0;max-width:calc(100% - 48px);padding:12px 15px;border:1px solid #4a2930;border-radius:4px 15px 15px 15px;background:#170e11;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.ai .bubble{width:100%}
+.message.user{flex-direction:row-reverse}
+.message.user .bubble{background:#321019;border-color:#702032;border-radius:15px 4px 15px 15px}
+.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.code-card{margin:12px 0;border:1px solid #51313a;border-radius:12px;overflow:hidden;background:#090709;max-width:100%}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#211116;color:#d6c7cc;font-size:12px}
+.code-actions{display:flex;gap:7px}.code-actions button{padding:6px 10px;font-size:11px;border-radius:8px}
+.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f4e9ed;white-space:pre}
+.composer-wrap{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:14px 22px 18px;background:linear-gradient(transparent,#090506 27%)}
+.composer{width:min(900px,100%);margin:auto;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 17px;border:1px solid #702032;border-radius:20px;background:#170b0e;box-shadow:0 10px 45px #000b,0 0 24px #f0183512}
+.composer:focus-within{border-color:#c32740;box-shadow:0 0 0 3px #f018351c}
+textarea{flex:1;resize:none;max-height:140px;min-height:44px;padding:10px 4px;background:transparent;color:var(--text);border:0;outline:0;font:inherit}
+textarea::placeholder{color:#8f8086}
+.send{width:48px;height:48px;flex:0 0 48px;border-radius:50%;padding:0;background:linear-gradient(145deg,#ff4058,#d9002b);font-size:22px;box-shadow:0 0 22px #f0183544}
+button{border:0;color:white;font-weight:750;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.hint{text-align:center;color:#777785;font-size:11px;margin:8px 0 0}
+.hint{text-align:center;color:#85777d;font-size:11px;margin:7px 0 0}
 .error{color:#ff9ba3}
-
-.code-card{margin:10px 0;border:1px solid #3b3948;border-radius:10px;overflow:hidden;background:#09090e;max-width:100%}
-.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:#1c1b25;color:#c9c7d4;font-size:12px}
-.code-actions{display:flex;gap:7px}.code-actions button{padding:6px 10px;font-size:11px;border-radius:7px}
-.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f0eaf4;white-space:pre}
-.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}.message.ai .bubble{width:100%}
-\n@media(max-width:520px){header{padding:0 15px}main{padding:15px 12px 140px}.composer-wrap{padding:12px}.bubble{padding:10px 12px}}
+.powered{text-align:center;color:#8f8186;font-size:13px;margin:28px 0 0}
+.powered b{color:#f5e9ed}
+@media(min-width:900px){.hero:after{content:"";position:absolute;z-index:-1;right:-240px;top:10px;width:540px;height:540px;border:1px solid #9c152a55;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 35px,#8c132322 36px 37px),repeating-linear-gradient(0deg,transparent 0 38px,#8c132322 39px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#8c132322 39px 40px);box-shadow:inset 0 0 70px #f0183510,0 0 70px #f0183510}}
+@media(max-width:650px){header{height:78px;padding:0 18px}.brand{font-size:20px;gap:10px}.brand-mark{width:42px;height:42px;border-radius:14px}main{padding:35px 18px 170px}.hero{padding:10px 0 25px}h1{font-size:clamp(45px,12vw,67px);letter-spacing:-2.8px;margin:28px 0 19px}.hero p{font-size:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:0 12px;min-height:54px;font-size:14px}.features{margin:34px 0 35px}.feature{padding:14px 5px}.feature strong{font-size:21px}.feature span{font-size:12px}.assistant{padding:18px 14px;border-radius:21px}.assistant-avatar{width:52px;height:52px;flex-basis:52px}.assistant-title{font-size:19px}.tagline{font-size:13px}.intro{padding:14px;font-size:14px}.composer-wrap{padding:10px 12px 13px}.hint{font-size:10px}}
+@media(max-width:380px){.actions{grid-template-columns:1fr}.features{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid #54202a}.eyebrow{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">◉ <b>DARKMIND</b> AI</div><div class="status"><span class="dot"></span> Chat ready</div></header>
+<header><div class="brand"><span class="brand-mark">◉</span><span>DarkMind <b>AI</b></span></div><button class="menu" type="button" aria-label="Scroll to chat" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">☰</button></header>
 <main>
-<section class="welcome" id="welcome"><div class="symbol">◉</div><h1>Think beyond. <span>Ask DarkMind.</span></h1><p>Your AI assistant for questions, ideas, and problem-solving.</p></section>
+<section class="hero">
+<div class="eyebrow"><span class="pulse"></span> Next-Gen AI for Developers & Creators</div>
+<h1>DarkMind <span class="accent">AI. Build. Hack. Create.</span></h1>
+<p>Your AI assistant for Roblox scripting, coding, and creative problem-solving. Turn ideas into working code, explore possibilities, and build something great.</p>
+<div class="actions"><button class="cta" type="button" onclick="document.getElementById('msg').focus();document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">⚡ Start Chatting&nbsp; →</button><a class="cta secondary" href="#features">⌘ &nbsp;View Features</a></div>
+</section>
+<section class="features" id="features" aria-label="Features">
+<div class="feature"><strong>◇</strong><span>Secure & Private</span></div>
+<div class="feature"><strong>ϟ</strong><span>Fast Responses</span></div>
+<div class="feature"><strong>⌘</strong><span>Code Focused</span></div>
+</section>
+<section class="assistant" id="assistant">
+<div class="assistant-head"><div class="assistant-avatar">◉</div><div><div class="assistant-title">DarkMind AI <span class="version">v2.0</span></div><div class="tagline">Smarter. Stronger. Ready to build.</div></div></div>
+<div class="intro" id="welcome">Ask me anything — from Roblox Studio scripts to coding, debugging, and creative ideas. Let's build something awesome. 🚀</div>
 <section id="chat" aria-live="polite"></section>
+</section>
+<p class="powered">Powered by <b>DarkMind AI</b></p>
 </main>
 <div class="composer-wrap">
 <form class="composer" id="form">
-<textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Message DarkMind AI..." required></textarea>
-<button id="sendBtn" type="submit" aria-label="Send message">Send ↑</button>
+<textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Type your request..." required></textarea>
+<button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
 </form>
 <p class="hint">Enter to send · Shift + Enter for a new line</p>
 </div>
@@ -64,7 +112,6 @@ const chat = document.getElementById("chat");
 const welcome = document.getElementById("welcome");
 
 function addMessage(text, role, extraClass="") {
-  welcome.hidden = true;
   const row = document.createElement("article");
   row.className = "message " + role;
   const avatar = document.createElement("div");
@@ -92,7 +139,7 @@ function renderAssistantResponse(target, text) {
       }
       return;
     }
-    const newline = part.indexOf("\\n");
+    const newline = part.indexOf("\n");
     const firstLine = newline < 0 ? "" : part.slice(0, newline).trim();
     const language = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine) ? firstLine : "code";
     const codeText = firstLine === "code" || language === "code" ? part : (newline < 0 ? part : part.slice(newline + 1));
@@ -121,7 +168,7 @@ function renderAssistantResponse(target, text) {
         const url = URL.createObjectURL(new Blob([codeText], {type:"text/plain"}));
         const link = document.createElement("a");
         link.href = url; link.download = "darkmind-script.lua"; link.click();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       actions.append(download);
     }
@@ -147,7 +194,7 @@ async function send(message) {
   addMessage(message, "user");
   button.disabled = true;
   input.disabled = true;
-  const loading = addMessage("", "ai");
+  const loading = addMessage("Thinking…", "ai");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
   let received = "";
@@ -158,63 +205,49 @@ async function send(message) {
       body: JSON.stringify({message}),
       signal: controller.signal
     });
-
     if (!response.ok) {
       const raw = await response.text();
       let data = {};
       try { data = raw ? JSON.parse(raw) : {}; } catch {}
       throw new Error(data?.error?.message || data?.error || data?.message || ("Server error (" + response.status + ")"));
     }
-
     if (response.headers.get("content-type")?.includes("application/json")) {
       const data = await response.json();
-      const answer = extractAnswer(data);
-      if (!answer) throw new Error(data?.error?.message || data?.error || "The AI returned an empty response.");
-      loading.textContent = answer;
-      received = answer;
+      received = extractAnswer(data);
+      if (!received) throw new Error(data?.error?.message || data?.error || "The AI returned an empty response.");
     } else {
-    if (!response.body) throw new Error("The server returned no response body.");
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-
-    function processEvent(block) {
-      const lines = block.split(/\r?\n/);
-      for (const line of lines) {
-        if (!line.startsWith("data:")) continue;
-        const raw = line.slice(5).trim();
-        if (!raw || raw === "[DONE]") continue;
-        let data;
-        try { data = JSON.parse(raw); } catch { continue; }
-        if (data?.error) throw new Error(data.error.message || "The AI provider returned an error.");
-        const piece = typeof data?.text === "string" ? data.text : data?.candidates?.[0]?.content?.parts
-          ?.map(part => typeof part.text === "string" ? part.text : "")
-          .filter(Boolean).join("");
-        if (piece) {
-          received += piece;
-          loading.textContent = received;
+      if (!response.body) throw new Error("The server returned no response body.");
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      function processEvent(block) {
+        for (const line of block.split(/\r?\n/)) {
+          if (!line.startsWith("data:")) continue;
+          const raw = line.slice(5).trim();
+          if (!raw || raw === "[DONE]") continue;
+          let data;
+          try { data = JSON.parse(raw); } catch { continue; }
+          if (data?.error) throw new Error(data.error.message || "The AI provider returned an error.");
+          const piece = typeof data?.text === "string" ? data.text : data?.candidates?.[0]?.content?.parts?.map(part => typeof part.text === "string" ? part.text : "").filter(Boolean).join("");
+          if (piece) { received += piece; loading.textContent = received; }
         }
       }
-    }
-
-    while (true) {
-      const {value, done} = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, {stream:true});
-      const events = buffer.split(/\r?\n\r?\n/);
-      buffer = events.pop() || "";
-      for (const eventBlock of events) processEvent(eventBlock);
-    }
-    buffer += decoder.decode();
-    if (buffer.trim()) processEvent(buffer);
-    if (!received) throw new Error("The AI returned an empty response. Please try again.");
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream:true});
+        const events = buffer.split(/\r?\n\r?\n/);
+        buffer = events.pop() || "";
+        for (const eventBlock of events) processEvent(eventBlock);
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) processEvent(buffer);
+      if (!received) throw new Error("The AI returned an empty response. Please try again.");
     }
     renderAssistantResponse(loading, received);
   } catch (error) {
     loading.classList.add("error");
-    loading.textContent = error.name === "AbortError"
-      ? "The request took too long. Please try again."
-      : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
+    loading.textContent = error.name === "AbortError" ? "The request took too long. Please try again." : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
   } finally {
     clearTimeout(timeout);
     button.disabled = false;
@@ -231,7 +264,6 @@ form.addEventListener("submit", event => {
   input.style.height = "auto";
   send(message);
 });
-
 input.addEventListener("input", () => {
   input.style.height = "auto";
   input.style.height = Math.min(input.scrollHeight, 140) + "px";
