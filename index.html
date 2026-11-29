@@ -21,6 +21,7 @@ header{height:112px;width:100%;max-width:none;margin:0;padding:0 max(26px,calc((
 .brand b{color:var(--red2)}
 .brand:after{content:"";width:13px;height:13px;border-radius:50%;background:#ff2443;box-shadow:0 0 0 5px #f0183522,0 0 22px #ff2443;order:-1;margin-left:2px}
 .menu{width:64px;height:64px;border:1px solid #51212b;border-radius:20px;background:linear-gradient(145deg,#160d10,#080608);color:white;font-size:30px;box-shadow:inset 0 1px #ffffff0b;transition:.2s}.menu:hover{border-color:#f01835;box-shadow:0 0 22px #f0183528}
+.site-menu{position:absolute;z-index:8;right:max(16px,calc((100vw - 1180px)/2));top:90px;width:min(280px,calc(100vw - 32px));padding:10px;border:1px solid #70202f;border-radius:18px;background:#14090df5;box-shadow:0 18px 45px #000b,0 0 28px #f0183525}.site-menu[hidden]{display:none}.site-menu a,.site-menu button{display:flex;width:100%;padding:13px 14px;border-radius:11px;color:#f7e9ed;text-decoration:none;text-align:left;background:transparent;font-weight:700}.site-menu a:hover,.site-menu button:hover{background:#351019;color:#ff8092}.site-menu button{border-top:1px solid #4a171f;border-radius:0;margin-top:5px;color:#bcaeb3}
 main{max-width:1240px;margin:auto;padding:54px 34px 180px}
 .hero{position:relative;max-width:900px;padding:22px 0 38px}
 .eyebrow{display:inline-flex;align-items:center;gap:11px;border:1px solid #57202a;border-radius:99px;background:#17090d;padding:9px 17px;color:#d6c5ca;font-size:14px}
@@ -102,7 +103,8 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><span class="brand-mark" aria-hidden="true">✺</span><span>DarkMind <b>AI</b></span></div><button class="menu" type="button" aria-label="Scroll to chat" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">☰</button></header>
+<header id="home"><div class="brand"><span class="brand-mark" aria-hidden="true">✺</span><span>DarkMind <b>AI</b></span></div><button class="menu" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu">☰</button></header>
+<nav class="site-menu" id="siteMenu" aria-label="Main navigation" hidden><a href="#home">⌂ Home</a><a href="#assistant">✦ Chat with AI</a><a href="#features">⌘ Features</a><button type="button" id="closeMenu">Close menu ×</button></nav>
 <main>
 <section class="hero">
 <div class="eyebrow"><span class="pulse"></span> Next-Gen AI for Hackers & Developers</div>
@@ -138,6 +140,20 @@ const input = document.getElementById("msg");
 const button = document.getElementById("sendBtn");
 const chat = document.getElementById("chat");
 const welcome = document.getElementById("welcome");
+const menuBtn = document.getElementById("menuBtn");
+const siteMenu = document.getElementById("siteMenu");
+const closeMenu = document.getElementById("closeMenu");
+function setMenuOpen(open) {
+  siteMenu.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  menuBtn.textContent = open ? "×" : "☰";
+}
+menuBtn.addEventListener("click", () => setMenuOpen(siteMenu.hidden));
+closeMenu.addEventListener("click", () => setMenuOpen(false));
+siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+document.addEventListener("keydown", event => { if (event.key === "Escape") setMenuOpen(false); });
+document.addEventListener("click", event => { if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuBtn.contains(event.target)) setMenuOpen(false); });
 
 function addMessage(text, role, extraClass="") {
   const row = document.createElement("article");
