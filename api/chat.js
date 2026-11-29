@@ -1,10 +1,10 @@
 "use strict";
 
-const { Readable } = require("node:stream");
-
 module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
     return res.status(204).end();
   }
 
@@ -25,22 +25,40 @@ module.exports = async function handler(req, res) {
     });
 
     res.statusCode = upstream.status;
-    res.setHeader("Content-Type", upstream.headers.get("content-type") || "application/json; charset=utf-8");
+    res.setHeader("Content-Type", upstream.headers.get("content-type") || "text/event-stream; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("X-Accel-Buffering", "no");
+    res.setHeader("Connection", "keep-alive");
 
     if (!upstream.body) return res.end();
-    Readable.fromWeb(upstream.body).pipe(res);
+
+    // Forward the Web ReadableStream directly. Avoid Readable.fromWeb(), which
+    // can fail on older or mismatched Node runtimes and turn chat requests into 500s.
+    const reader = upstream.body.getReader();
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value && value.length) {
+          if (!res.write(Buffer.from(value))) {
+            await new Promise(resolve => res.once("drain", resolve));
+          }
+        }
+      }
+      res.end();
+    } finally {
+      reader.releaseLock();
+    }
   } catch (error) {
     if (!res.headersSent) {
-      res.status(502).json({
-        error: error?.name === "TimeoutError"
+      const timedOut = error && (error.name === "TimeoutError" || error.name === "AbortError");
+      return res.status(timedOut ? 504 : 502).json({
+        error: timedOut
           ? "The AI server timed out. Please try again."
           : "The AI server could not be reached. Please try again."
       });
-    } else {
-      res.end();
     }
+    res.end();
   }
 };
 
