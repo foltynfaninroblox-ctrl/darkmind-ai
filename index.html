@@ -109,7 +109,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 .chat-new-btn{font-size:29px;color:#ff6b78}
 .chat-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:22px 18px 26px}
 .chat-empty{margin:auto;max-width:540px;width:100%;text-align:center;padding:32px 8px 46px}
-.chat-empty-mark{font-size:66px;line-height:1;color:#ff786d;text-shadow:0 0 28px #ff786d55;animation:markPulse 2.8s ease-in-out infinite}
+.chat-empty-mark{width:88px;height:88px;margin:0 auto;display:grid;place-items:center;filter:drop-shadow(0 0 18px #ff173955);animation:markPulse 3s ease-in-out infinite}.chat-empty-mark svg{display:block;width:100%;height:100%;overflow:visible}
 .chat-empty h2{font:500 clamp(27px,6vw,34px)/1.2 Georgia,serif;letter-spacing:-.8px;margin:22px 0 10px;color:#f3f0ee}
 .chat-empty p{color:#a7a4a2;font-size:15px;line-height:1.6;max-width:390px;margin:0 auto}
 .prompt-suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
@@ -138,7 +138,7 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 .drawer-label{padding:15px 13px 8px;color:#858585;font-size:10px;letter-spacing:1.5px}
 .quick-menu{position:absolute;bottom:calc(100% - 2px);left:0;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #3c3c3c;border-radius:15px;background:#222;box-shadow:0 10px 30px #0008}
 .quick-menu button{border:0;border-radius:9px;text-align:left}
-@keyframes markPulse{0%,100%{transform:rotate(0) scale(1);opacity:.9}50%{transform:rotate(18deg) scale(1.08);opacity:1}}
+@keyframes markPulse{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 12px #ff173944)}50%{transform:translateY(-4px) scale(1.045);filter:drop-shadow(0 0 25px #ff1739aa)}}
 @media(max-width:600px){.chat-topbar{height:58px;flex-basis:58px;padding:0 14px}.chat-scroll{padding:8px 14px 20px}.chat-empty{padding:25px 4px 38px}.chat-empty-mark{font-size:62px}.chat-empty h2{margin-top:18px}.prompt-suggestions{gap:7px}.prompt-suggestions button{font-size:12px;padding:8px 11px}.chat-compose-area{width:calc(100% - 24px)}.chat-composer{min-height:64px;border-radius:25px}.chat-disclaimer{font-size:9px}}
 
 </style>
@@ -179,7 +179,25 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
   </nav>
   <div class="chat-scroll" id="chatScroll">
     <div class="chat-empty" id="chatEmpty">
-      <div class="chat-empty-mark">✺</div>
+      <div class="chat-empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dmRed" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF6678"/><stop offset=".48" stop-color="#FF173D"/><stop offset="1" stop-color="#A90022"/>
+            </linearGradient>
+            <radialGradient id="dmCore" cx="0" cy="0" r="1" gradientTransform="translate(50 48) rotate(90) scale(38)" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#300811"/><stop offset="1" stop-color="#090609"/>
+            </radialGradient>
+          </defs>
+          <path d="M50 5 88 27v46L50 95 12 73V27L50 5Z" fill="#10070A" stroke="url(#dmRed)" stroke-width="2.5"/>
+          <path d="M50 15 79 32v36L50 85 21 68V32L50 15Z" fill="url(#dmCore)" stroke="#7D1028" stroke-width="1.2"/>
+          <path d="M38 30h15c13 0 21 8 21 20S66 70 53 70H38V30Z" stroke="url(#dmRed)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M38 30v40" stroke="#FF304F" stroke-width="5" stroke-linecap="round"/>
+          <path d="M48 40h6c6 0 10 4 10 10s-4 10-10 10h-6" stroke="#FF8795" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3.5" fill="#FF2448"/>
+          <path d="M50 1v7M50 92v7M8 50h7M85 50h7" stroke="#FF304F" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
       <h2>Let's build something.</h2>
       <p>Ask DarkMind AI to write a Roblox script, debug code, or bring an idea to life.</p>
       <div class="prompt-suggestions">
