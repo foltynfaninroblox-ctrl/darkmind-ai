@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090506">
-<meta name="description" content="DarkMind AI — your AI assistant for Roblox scripting, coding, and creative problem-solving.">
-<title>DarkMind AI — Build. Hack. Create.</title>
+<meta name="description" content="DARKCORE AI — your AI assistant for Roblox scripting, coding, and creative problem-solving.">
+<title>DARKCORE AI — Build. Hack. Create.</title>
 <style>
-/* Header treatment inspired by the approved DarkMind concept */
+/* Header treatment inspired by the approved DARKCORE concept */
 :root{color-scheme:dark;--bg:#090506;--panel:#13090b;--panel2:#1b0b0e;--line:#4a171f;--red:#f01835;--red2:#ff4055;--text:#faf7f8;--muted:#aaa0a4;--glow:0 0 34px #f0183526}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -74,7 +74,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:650px){header{height:84px;padding:0 16px;border-radius:0 0 20px 20px}.brand{font-size:clamp(18px,5vw,24px);gap:9px;letter-spacing:-.7px}.brand:after{width:9px;height:9px;box-shadow:0 0 0 3px #f0183522,0 0 14px #ff2443}.brand-mark{width:46px;height:46px;border-radius:15px;font-size:25px}.menu{width:46px;height:46px;border-radius:14px;font-size:23px}main{padding:35px 18px 170px}.hero{padding:10px 0 25px}h1{font-size:clamp(45px,12vw,67px);letter-spacing:-2.8px;margin:28px 0 19px}.hero p{font-size:17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:0 12px;min-height:54px;font-size:14px}.features{margin:34px 0 35px}.feature{padding:14px 5px}.feature strong{font-size:21px}.feature span{font-size:12px}.assistant{padding:18px 14px;border-radius:21px}.assistant-avatar{width:52px;height:52px;flex-basis:52px}.assistant-title{font-size:19px}.tagline{font-size:13px}.intro{padding:14px;font-size:14px}.composer-wrap{padding:10px 12px 13px}.hint{font-size:10px}}
 @media(max-width:380px){.actions{grid-template-columns:1fr}.features{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid #54202a}.eyebrow{font-size:12px}}
 
-/* Approved DarkMind cyber look */
+/* Approved DARKCORE cyber look */
 body{background:radial-gradient(ellipse at 82% 35%,#51000e55,transparent 38%),linear-gradient(135deg,#080607,#100306 58%,#080506)}
 header{height:104px;width:100%;max-width:none;padding:0 max(22px,calc((100vw - 1180px)/2));border:0;border-bottom:1px solid #431019;border-radius:0;background:linear-gradient(90deg,#100507f5,#090607f8 55%,#140609f5);position:relative;z-index:2}
 .brand{gap:12px;font-size:clamp(22px,4vw,36px);font-weight:850;letter-spacing:-1px;text-transform:none}
@@ -142,10 +142,10 @@ h1 .accent{background:linear-gradient(90deg,#ffd5db 0%,#ff5268 43%,#ed092d 82%);
 @media(max-width:600px){.chat-topbar{height:58px;flex-basis:58px;padding:0 14px}.chat-scroll{padding:8px 14px 20px}.chat-empty{padding:25px 4px 38px}.chat-empty-mark{font-size:62px}.chat-empty h2{margin-top:18px}.prompt-suggestions{gap:7px}.prompt-suggestions button{font-size:12px;padding:8px 11px}.chat-compose-area{width:calc(100% - 24px)}.chat-composer{min-height:64px;border-radius:25px}.chat-disclaimer{font-size:9px}}
 
 
-/* DarkMind performance, accessibility and mobile polish */
+/* DARKCORE performance, accessibility and mobile polish */
 .chat-screen{background:radial-gradient(ellipse at 50% 0%,#300710 0%,#171012 34%,#090809 78%);height:100dvh;min-height:100dvh}
 .chat-topbar{border-bottom:1px solid #3b111b;background:#0d080a;box-shadow:0 5px 22px #0007}
-.chat-topbar:after{content:"DarkMind AI";font-weight:850;font-size:16px;letter-spacing:-.35px;color:#f5eef0;margin-right:auto;margin-left:10px}
+.chat-topbar:after{content:"DARKCORE AI";font-weight:850;font-size:16px;letter-spacing:-.35px;color:#f5eef0;margin-right:auto;margin-left:10px}
 .chat-new-btn{color:#ff405b;text-shadow:0 0 15px #ff1739}
 .chat-empty-mark{filter:drop-shadow(0 0 20px #f0183580)}
 .chat-empty h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:750;letter-spacing:-1.1px}
@@ -220,16 +220,66 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #ff536c;outline-of
 }
 @media(prefers-reduced-motion:reduce){.chat-scroll{scroll-behavior:auto}}
 
+
+/* DARKCORE premium crimson workspace refresh */
+:root{--dc-bg:#070709;--dc-panel:#111014;--dc-line:#302027;--dc-red:#ef183b;--dc-hot:#ff3858}
+body{background:#070709;color:#f6f2f4}
+.chat-screen{background:radial-gradient(ellipse at 50% -20%,#4a0918 0%,#1b0a10 32%,#09080a 72%);isolation:isolate}
+.chat-screen:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(#8e1b31 1px,transparent 1px),linear-gradient(90deg,#8e1b31 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(#000,transparent 82%)}
+.chat-topbar{height:76px;flex-basis:76px;padding:0 clamp(16px,4vw,42px);background:#09080bf0;border-bottom:1px solid #4b1826;box-shadow:0 8px 30px #0008;backdrop-filter:blur(18px)}
+.chat-topbar:after{content:"DARKCORE AI";font-size:17px;font-weight:900;letter-spacing:2.3px;color:#fff;margin-left:14px;text-shadow:0 0 18px #ed173b77}
+.chat-icon-btn{border:1px solid #3a2029;background:#151116;border-radius:14px;transition:.2s}
+.chat-icon-btn:hover{border-color:#e92a4b;box-shadow:0 0 18px #f0183530}
+.chat-new-btn{margin-left:auto;color:#ff536d;font-size:27px}
+.chat-drawer{top:70px;left:18px;width:min(300px,calc(100vw - 36px));padding:13px;border:1px solid #632035;border-radius:20px;background:linear-gradient(145deg,#1a1016f7,#0d0b0ff7);backdrop-filter:blur(22px);box-shadow:0 24px 70px #000c,0 0 30px #ed173b1c}
+.chat-drawer button{padding:14px 15px;border:1px solid transparent;border-radius:12px;color:#e8dfe3;transition:.18s}
+.chat-drawer button:hover{background:#2a101a;border-color:#632035;color:#fff}
+.drawer-label{padding:20px 14px 9px;color:#ff647d;letter-spacing:2px}
+.chat-scroll{padding:clamp(20px,5vh,54px) 20px 28px}
+.chat-empty{max-width:660px;padding:clamp(25px,7vh,76px) 12px 55px}
+.chat-empty-mark{width:104px;height:104px;animation:dcCorePulse 3.4s ease-in-out infinite;filter:drop-shadow(0 0 24px #ed173b88)}
+.chat-empty h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:850;font-size:clamp(32px,5vw,46px);letter-spacing:-1.8px;margin:27px 0 12px}
+.chat-empty p{max-width:440px;color:#b8aeb3;font-size:15px}
+.prompt-suggestions{gap:10px;margin-top:30px}
+.prompt-suggestions button{padding:11px 16px;border-radius:13px;background:linear-gradient(145deg,#21131a,#120d11);border-color:#512333;color:#f4e8ec;font-weight:650}
+.prompt-suggestions button:hover{border-color:#ff3858;box-shadow:0 0 22px #ef183b25;transform:translateY(-2px)}
+.chat-thread{width:min(820px,100%);gap:25px}
+.chat-thread .message.user .bubble{background:linear-gradient(135deg,#421321,#291019);border:1px solid #78243a;border-radius:19px 19px 5px 19px;box-shadow:0 8px 24px #0004}
+.chat-thread .message.ai .bubble{border-left:2px solid #ed183b;background:#100d11b8;padding:12px 16px;border-radius:3px 16px 16px 16px;line-height:1.75}
+.chat-thread .message.ai .avatar{width:40px;height:40px;flex-basis:40px;border-radius:14px;background:linear-gradient(145deg,#3c0d1c,#10080d);border:1px solid #a91d3a;box-shadow:0 0 22px #ef183b3d}
+.chat-compose-area{width:min(820px,calc(100% - 32px));padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.chat-composer{min-height:76px;padding:10px 12px 10px 14px;border-radius:22px;border:1px solid #5b2637;background:linear-gradient(145deg,#1b1419,#100e12);box-shadow:0 14px 44px #0009,0 0 26px #ef183b14}
+.chat-composer:focus-within{border-color:#f13a59;box-shadow:0 0 0 3px #ef183b24,0 14px 44px #0009}
+.chat-composer textarea{font-size:15px;color:#fff}
+.chat-composer textarea::placeholder{color:#92858c}
+.chat-composer .send{width:50px;height:50px;flex-basis:50px;border-radius:15px;background:linear-gradient(145deg,#ff4563,#d90c32);box-shadow:0 0 24px #ef183b55;color:white}
+.plus-btn{width:46px;height:46px;flex-basis:46px;border-radius:14px;background:#2a151d;border:1px solid #663044;color:#ff9aad}
+.chat-disclaimer{color:#766c72;font-size:10px;letter-spacing:.15px}
+.chat-disclaimer .creator-credit b{color:#ff5c78}
+.code-card{border:1px solid #64263a;border-radius:15px;background:#09080b}
+.code-head{background:linear-gradient(90deg,#2b111b,#171015);color:#f2dce3}
+.code-actions button{border-radius:8px;background:#391321;border-color:#7d2940;color:#ffe5eb}
+@keyframes dcCorePulse{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 16px #ed173b55)}50%{transform:translateY(-5px) scale(1.045);filter:drop-shadow(0 0 30px #ed173baa)}}
+@media(max-width:600px){
+ .chat-topbar{height:calc(66px + env(safe-area-inset-top));flex-basis:calc(66px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 13px 0}
+ .chat-topbar:after{font-size:14px;letter-spacing:1.7px;margin-left:9px}
+ .chat-empty{padding:35px 4px 42px}
+ .chat-empty-mark{width:88px;height:88px}
+ .chat-compose-area{width:calc(100% - 20px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .chat-composer{min-height:66px;border-radius:19px}
+ .chat-thread .message.ai .bubble{padding:9px 11px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header id="home"><div class="brand"><span class="brand-mark" aria-hidden="true">✺</span><span>DarkMind <b>AI</b></span></div><button class="menu" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu">☰</button></header>
+<header id="home"><div class="brand"><span class="brand-mark" aria-hidden="true">✺</span><span>DARKCORE <b>AI</b></span></div><button class="menu" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu">☰</button></header>
 <nav class="site-menu" id="siteMenu" aria-label="Main navigation" hidden><a href="#home">⌂ Home</a><a href="#assistant">✦ Chat with AI</a><a href="#features">⌘ Features</a><button type="button" id="closeMenu">Close menu ×</button></nav>
 <main>
 <section class="hero">
 <div class="eyebrow"><span class="pulse"></span> Next-Gen AI for Hackers & Developers</div>
-<h1>DarkMind <span class="accent">AI. Build. Hack. Create.</span></h1>
+<h1>DARKCORE <span class="accent">AI. Build. Hack. Create.</span></h1>
 <p>The ultimate AI assistant for Roblox scripting, coding, and more. Get powerful scripts, explore new possibilities, and stay ahead.</p>
 <div class="actions"><button class="cta" id="startChatBtn" type="button">⚡ Start Chatting&nbsp; →</button><a class="cta secondary" href="#features">⌘ &nbsp;View Features</a></div>
 </section>
@@ -239,14 +289,14 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #ff536c;outline-of
 <div class="feature"><strong>⌘</strong><span>Premium<br>Quality</span></div>
 </section>
 <section class="assistant" id="assistant">
-<div class="assistant-head"><div class="assistant-avatar">◉</div><div><div class="assistant-title">DarkMind AI <span class="version">v2.0</span></div><div class="tagline">Smarter. Stronger. More Powerful.</div></div></div>
+<div class="assistant-head"><div class="assistant-avatar">◉</div><div><div class="assistant-title">DARKCORE AI <span class="version">v2.0</span></div><div class="tagline">Smarter. Stronger. More Powerful.</div></div></div>
 <div class="intro" id="welcome">Ask me anything — from Roblox scripts to coding, and I'll handle it. 🚀</div>
 <section id="chat" aria-live="polite"></section>
 </section>
-<p class="powered">Powered by <b>DarkMind AI</b><br><span class="creator-credit">Made with ♥ by <b>Ivan James Espino</b></span></p>
+<p class="powered">Powered by <b>DARKCORE AI</b><br><span class="creator-credit">Made with ♥ by <b>Ivan James Espino</b></span></p>
 </main>
 
-<section class="chat-screen" id="chatScreen" hidden aria-label="DarkMind AI chat">
+<section class="chat-screen" id="chatScreen" hidden aria-label="DARKCORE AI chat">
   <div class="chat-topbar">
     <button class="chat-icon-btn" id="chatMenuBtn" type="button" aria-label="Open chat menu">☰</button>
     <button class="chat-icon-btn chat-new-btn" id="newChatBtn" type="button" aria-label="Start a new chat">✺</button>
@@ -278,7 +328,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #ff536c;outline-of
         </svg>
       </div>
       <h2>Let's build something.</h2>
-      <p>Ask DarkMind AI to write a Roblox script, debug code, or bring an idea to life.</p>
+      <p>Ask DARKCORE AI to write a Roblox script, debug code, or bring an idea to life.</p>
       <div class="prompt-suggestions">
         <button type="button" data-prompt="Make me a Roblox Lua script">Make a Roblox script</button>
         <button type="button" data-prompt="Help me debug my code">Debug my code</button>
@@ -295,10 +345,10 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #ff536c;outline-of
     </div>
     <form class="composer chat-composer" id="form">
       <button class="plus-btn" id="plusBtn" type="button" aria-label="Show prompt shortcuts">＋</button>
-      <textarea id="msg" rows="1" aria-label="Message DarkMind AI" placeholder="Message DarkMind AI..." required></textarea>
+      <textarea id="msg" rows="1" aria-label="Message DARKCORE AI" placeholder="Message DARKCORE AI..." required></textarea>
       <button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
     </form>
-    <p class="chat-disclaimer">DarkMind AI can make mistakes. Check important code before using it.<br><span class="creator-credit">Made by <b>Ivan James Espino</b></span></p>
+    <p class="chat-disclaimer">DARKCORE AI can make mistakes. Check important code before using it.<br><span class="creator-credit">Made by <b>Ivan James Espino</b></span></p>
   </div>
 </section>
 
@@ -396,7 +446,7 @@ function addMessage(text, role, extraClass="") {
   if (role === "user") {
     avatar.textContent = "You";
   } else {
-    avatar.setAttribute("aria-label", "DarkMind AI");
+    avatar.setAttribute("aria-label", "DARKCORE AI");
     avatar.innerHTML = '<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 2.5 31.5 10v16L18 33.5 4.5 26V10L18 2.5Z" fill="#10070A" stroke="#F01835" stroke-width="1.4"/><path d="M13 10h6c6 0 9 3.5 9 8s-3 8-9 8h-6V10Z" stroke="#FF405B" stroke-width="2.7" stroke-linejoin="round"/><path d="M13 10v16" stroke="#FF405B" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="18" r="1.8" fill="#FFB0BA"/></svg>';
   }
   const bubble = document.createElement("div");
@@ -573,7 +623,7 @@ async function send(message) {
     conversationHistory.pop();
     loading.classList.add("error");
     loading.textContent = error.name === "AbortError"
-      ? "DarkMind took too long to finish this request. Please try again."
+      ? "DARKCORE took too long to finish this request. Please try again."
       : "Couldn't get a response: " + (error.message || "Network error. Check your connection.");
     const retry = document.createElement("button");
     retry.type = "button";
