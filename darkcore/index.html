@@ -11,18 +11,53 @@ button,textarea,input{font:inherit}button{cursor:pointer}.app{display:grid;grid-
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/></svg></div>DARKCORE <span style="color:#fb536b">AI</span></div>
-<button class="new" id="newChat">＋ &nbsp; New conversation</button><div class="label">Workspace</div><a class="nav active" href="#">◈ &nbsp; AI Assistant</a><a class="nav" href="#" id="research">⌕ &nbsp; Web research</a><a class="nav" href="#" id="files">▤ &nbsp; File analysis</a><div class="label">Coming soon</div><a class="nav" href="#">⌘ &nbsp; Model studio</a><a class="nav" href="#">⚙ &nbsp; Settings</a><div class="sidebottom">DARKCORE AI · Preview build</div></aside>
-<main class="main"><header class="top"><button class="mobilemenu" aria-label="Menu">☰</button><select class="model" id="model"><option value="demo">DARKCORE · Demo mode</option><option value="provider">Connect an AI provider</option></select><div class="status">● System ready · Provider not connected</div></header>
+<button class="new" id="newChat">＋ &nbsp; New conversation</button><div class="label">Workspace</div><a class="nav active" href="#">◈ &nbsp; AI Assistant</a><a class="nav" href="#" id="research">⌕ &nbsp; Web research</a><a class="nav" href="#" id="files">▤ &nbsp; File analysis</a><div class="label">Coming soon</div><a class="nav" href="#">⌘ &nbsp; Model studio</a><a class="nav" href="#">⚙ &nbsp; Settings</a><div class="sidebottom">DARKCORE AI · Connected build</div></aside>
+<main class="main"><header class="top"><button class="mobilemenu" aria-label="Menu">☰</button><select class="model" id="model"><option value="demo">DARKCORE · Connected brain</option><option value="provider">Connect an AI provider</option></select><div class="status">● AI brain connected</div></header>
 <section class="hero" id="hero"><div class="eyebrow">YOUR INTELLIGENCE WORKSPACE</div><h1>Think deeper.<br><span>Build beyond.</span></h1><p>Meet DARKCORE AI — a focused workspace for ideas, research, writing and code. Connect an AI provider to enable live AI responses.</p><div class="chips"><button class="chip" data-prompt="Help me write and debug a Python script.">⌘ Coding</button><button class="chip" data-prompt="Explain this topic clearly and give me a research plan: ">⌕ Research</button><button class="chip" data-prompt="Help me brainstorm creative ideas for ">✧ Brainstorm</button><button class="chip" data-prompt="Help me draft a clear document about ">▤ Writing</button></div></section>
-<section class="chatwrap"><div class="messages" id="messages" aria-live="polite"></div><div class="composer"><textarea id="prompt" placeholder="Message DARKCORE AI… (Enter to send, Shift+Enter for new line)"></textarea><div class="composebottom"><span class="hint">Demo interface · No API key configured</span><button class="send" id="send">Send ↑</button></div></div></section><div class="foot">AI output requires a configured provider. Do not enter passwords or secret keys in chat.</div></main></div>
+<section class="chatwrap"><div class="messages" id="messages" aria-live="polite"></div><div class="composer"><textarea id="prompt" placeholder="Message DARKCORE AI… (Enter to send, Shift+Enter for new line)"></textarea><div class="composebottom"><span class="hint">Connected AI · Secure server-side connection</span><button class="send" id="send">Send ↑</button></div></div></section><div class="foot">Your messages are sent securely to the DARKCORE AI service. Never enter passwords or secret keys.</div></main></div>
 <script>
 const messages=document.querySelector('#messages'),input=document.querySelector('#prompt'),hero=document.querySelector('#hero');
-function add(role,text){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;messages.append(el);hero.style.display='none';}
-function send(){const text=input.value.trim();if(!text)return;add('user',text);input.value='';setTimeout(()=>add('ai','DARKCORE AI is currently in preview mode. The interface is working, but live AI responses are not connected yet. To activate chat, connect an AI provider through a secure server-side API configuration. Never paste an API key into this chat.'),250);}
+const conversation=[];
+function add(role,text){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;messages.append(el);hero.style.display='none';return el;}
+async function send(){
+  const text=input.value.trim();if(!text)return;
+  add('user',text);input.value='';
+  const history=[...conversation,{role:'user',text}].slice(-10);
+  const reply=add('ai','');
+  const button=document.querySelector('#send');button.disabled=true;button.textContent='Thinking…';
+  try{
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'text/event-stream'},body:JSON.stringify({message:text,history})});
+    if(!response.ok){
+      let detail='The AI brain could not answer.';
+      try{const data=await response.json();detail=data.error||detail;}catch{}
+      throw new Error(detail);
+    }
+    if(!response.body)throw new Error('The AI brain returned an empty response.');
+    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',answer='';
+    const handleBlock=block=>{
+      const raw=block.split(/\\r?\\n/).filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trim()).join('\\n');
+      if(!raw||raw==='[DONE]')return;
+      let event;try{event=JSON.parse(raw);}catch{return;}
+      if(event.error)throw new Error(event.error);
+      if(event.text){answer+=event.text;reply.textContent=answer;}
+    };
+    while(true){
+      const {value,done}=await reader.read();if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const blocks=buffer.split(/\\r?\\n\\r?\\n/);buffer=blocks.pop()||'';
+      for(const block of blocks)handleBlock(block);
+    }
+    buffer+=decoder.decode();if(buffer.trim())handleBlock(buffer);
+    if(!answer)throw new Error('The AI brain returned an empty answer. Please try again.');
+    conversation.push({role:'user',text},{role:'model',text:answer});
+    while(conversation.length>10)conversation.shift();
+  }catch(error){reply.textContent='DARKCORE: '+(error.message||'Connection failed. Please try again.');}
+  finally{button.disabled=false;button.textContent='Send ↑';input.focus();}
+}
 document.querySelector('#send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-document.querySelector('#newChat').onclick=()=>{messages.innerHTML='';hero.style.display='block';input.focus();};
+document.querySelector('#newChat').onclick=()=>{messages.innerHTML='';hero.style.display='block';conversation.length=0;input.focus();};
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;input.focus();});
-document.querySelector('#model').onchange=e=>{if(e.target.value==='provider')add('ai','To enable a live model, configure an AI provider securely on the server. Provider keys must never be exposed in browser code.');};
-document.querySelector('#research').onclick=e=>{e.preventDefault();add('ai','Web research is planned. It will require a search provider integration before live results are available.');};
-document.querySelector('#files').onclick=e=>{e.preventDefault();add('ai','File analysis is planned for a future update. This preview does not upload or process files yet.');};
+document.querySelector('#model').onchange=e=>{if(e.target.value==='provider')add('ai','DARKCORE uses its connected AI brain. Model selection will be available when additional providers are configured.');};
+document.querySelector('#research').onclick=e=>{e.preventDefault();input.value='Research this topic and clearly cite sources: ';input.focus();};
+document.querySelector('#files').onclick=e=>{e.preventDefault();add('ai','File analysis is not connected yet.');};
 </script></body></html>
