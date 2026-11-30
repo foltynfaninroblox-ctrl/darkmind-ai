@@ -80,8 +80,37 @@ export default {
     catch { return json({ error: "Invalid JSON request body." }, 400, cors); }
 
     const message = typeof body?.message === "string" ? body.message.trim() : "";
-    if (!message) return json({ error: "Please enter a message." }, 400, cors);
+    const attachments = Array.isArray(body?.attachments) ? body.attachments : [];
+    if (!message && attachments.length === 0) return json({ error: "Please enter a message or attach a file." }, 400, cors);
     if (message.length > 12000) return json({ error: "That message is too long. Please shorten it and try again." }, 413, cors);
+    if (attachments.length > 4) return json({ error: "You can attach up to 4 files per message." }, 400, cors);
+
+    const attachmentParts = [];
+    let totalAttachmentBytes = 0;
+    const allowedBinaryTypes = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf"]);
+    for (const file of attachments) {
+      if (!file || typeof file !== "object" || typeof file.name !== "string") {
+        return json({ error: "One of the attached files is invalid." }, 400, cors);
+      }
+      const name = file.name.replace(/[\r\n]/g, "").slice(0, 180);
+      const mimeType = typeof file.mimeType === "string" ? file.mimeType.toLowerCase() : "";
+      if (allowedBinaryTypes.has(mimeType)) {
+        if (typeof file.data !== "string" || !/^[A-Za-z0-9+/]*={0,2}$/.test(file.data)) {
+          return json({ error: "The attached file " + name + " could not be read." }, 400, cors);
+        }
+        const estimatedBytes = Math.floor(file.data.length * 3 / 4);
+        totalAttachmentBytes += estimatedBytes;
+        if (estimatedBytes > 1.6 * 1024 * 1024) return json({ error: name + " is too large. Images and PDFs must be 1.5 MB or smaller." }, 413, cors);
+        attachmentParts.push({ inline_data: { mime_type: mimeType, data: file.data } });
+      } else if (mimeType === "text/plain" && typeof file.text === "string") {
+        const text = file.text.slice(0, 150000);
+        totalAttachmentBytes += text.length;
+        attachmentParts.push({ text: "\n\n[Attached file: " + name + "]\n" + text });
+      } else {
+        return json({ error: "Unsupported file type for " + name + ". Use PNG, JPG, WEBP, PDF, or text/code files." }, 415, cors);
+      }
+      if (totalAttachmentBytes > 2.8 * 1024 * 1024) return json({ error: "Attachments exceed the 2.5 MB total limit." }, 413, cors);
+    }
 
     const supplied = Array.isArray(body?.history) ? body.history : [];
     const history = supplied
@@ -100,6 +129,12 @@ export default {
       const previous = contents[contents.length - 1];
       if (previous && previous.role === role) previous.parts[0].text += "\n\n" + text;
       else contents.push({ role, parts: [{ text }] });
+    }
+
+    if (attachmentParts.length) {
+      const latest = contents[contents.length - 1];
+      if (latest && latest.role === "user") latest.parts.push(...attachmentParts);
+      else contents.push({ role: "user", parts: [{ text: message || "Please analyze the attached files." }, ...attachmentParts] });
     }
 
     const codingTask = /\b(code|coding|program|script|debug|error|bug|fix|build|create|make|develop|website|web app|app|api|function|class|html|css|javascript|typescript|python|lua|luau|roblox|react|node|sql|java|c\+\+|c#|rust|deploy|database|backend|frontend)\b/i.test(message);
