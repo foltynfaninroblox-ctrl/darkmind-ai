@@ -118,6 +118,80 @@ body{background:radial-gradient(ellipse at 50% 20%,#26070d66,transparent 42%),#0
 .chat-disclaimer{margin-top:14px;font-size:11px}
 @media(max-width:620px){.topbar{height:82px;min-height:82px;padding:0 22px}.mobile-menu{width:54px;height:54px}.status-pill{min-height:54px;font-size:14px}.content{padding:22px 24px 24px;min-height:calc(100dvh - 82px)}.hero{padding:8px 0 16px}.hero-art{width:220px;height:220px;margin-bottom:10px}.hero-kicker{font-size:10px;letter-spacing:3px;gap:9px;margin:10px 0 26px}.hero-kicker span{width:24px}.hero-title{font-size:clamp(42px,11vw,58px);letter-spacing:-1.8px}.hero-description{font-size:15px;line-height:1.8;margin-top:24px}.mode-grid{gap:12px;margin:22px auto 32px}.mode-card{min-height:66px;padding:10px 8px}.mode-card strong{font-size:15px}.composer{padding:18px 18px 16px;border-radius:24px}.composer textarea{font-size:16px;min-height:46px}.send{min-width:132px;height:56px;font-size:16px}.composer-hints{font-size:11px}.composer-hints small{font-size:10px}}
 @media(max-width:390px){.content{padding-left:17px;padding-right:17px}.hero-art{width:190px;height:190px}.hero-kicker{letter-spacing:2px}.mode-card strong{font-size:14px}.send{min-width:112px}}
+
+/* DARKCORE reference match — presentation layer only */
+:root{--bg:#050505;--panel:#100d0e;--line:#3b1720;--red:#d1112b;--red2:#ff4d6a;--text:#ece6e6;--muted:#8c8283}
+html,body{background:#050505}
+body{background-color:#050505;background-image:linear-gradient(rgba(190,25,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(190,25,55,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 20%,rgba(150,8,35,.22),transparent 43%);background-size:44px 44px,44px 44px,auto}
+.app-shell{grid-template-columns:0 minmax(0,1fr)}
+.sidebar{z-index:30}
+.topbar{height:92px;flex-basis:92px;padding:0 clamp(18px,5vw,58px);border:0;background:transparent}
+.top-left{width:100%;display:flex;justify-content:space-between;gap:18px}
+.mobile-menu{display:grid;place-items:center;width:64px;height:64px;border:1px solid #30262a;border-radius:20px;background:#100d0f;font-size:27px}
+.status-pill{margin-left:auto;min-height:64px;min-width:min(480px,calc(100vw - 120px));justify-content:flex-start;padding:0 24px;border:1px solid #57202d;border-radius:22px;background:rgba(17,12,14,.88);box-shadow:0 0 24px rgba(209,17,43,.16),inset 0 0 16px rgba(209,17,43,.04);font-size:16px;color:#eee}
+.status-dot{background:#ff3155;box-shadow:0 0 13px #ff3155}
+.top-actions{display:none!important}
+.content{width:min(980px,100%);padding:18px clamp(18px,5vw,54px) 26px}
+.hero{padding:24px 0 12px;background:radial-gradient(ellipse at 50% 28%,rgba(105,5,25,.26),transparent 58%)}
+.hero-logo{width:clamp(220px,44vw,340px);max-width:76vw;margin:0 auto 12px;filter:drop-shadow(0 0 25px rgba(209,17,43,.48))}
+.hero-kicker{gap:13px;margin:10px 0 28px;color:#ff4d6a;font-size:11px;letter-spacing:4px}
+.hero-kicker span{width:35px;background:#d1112b;box-shadow:0 0 10px #d1112b}
+.hero-title{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(48px,7vw,76px)!important;line-height:1.08!important;letter-spacing:-1.8px!important;font-weight:700!important}
+.hero-title em{background:linear-gradient(100deg,#d92749,#ff7890);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-style:italic}
+.hero-copy{max-width:690px;margin:28px auto 24px;color:#bdb3b5;font-size:clamp(16px,2vw,20px);line-height:1.75}
+.hero-credit{margin:8px 0 0;color:#a98d94;font:11px 'DM Mono',monospace;letter-spacing:1.5px}
+.mode-grid{width:min(650px,100%);grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px auto 38px}
+.mode-card{min-height:70px;justify-content:center;gap:10px;padding:12px 14px;border:1px solid #44202a;border-radius:999px;background:rgba(9,8,9,.88);text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.015);transition:border-color .2s,box-shadow .2s,background .2s}
+.mode-card strong{font-size:16px;font-weight:600}
+.mode-card small{display:none}
+.mode-icon{font-size:21px;color:#e9e2e4}
+.mode-card:hover,.mode-card.selected{border-color:#a92a43;background:#13090d;box-shadow:0 0 22px rgba(209,17,43,.2)}
+.chat-area{min-height:220px;overflow:visible}
+.composer-zone{width:min(920px,100%);padding-top:16px}
+.composer{min-height:160px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;padding:18px 20px 16px;border:1px solid #57202d;border-radius:28px;background:linear-gradient(145deg,rgba(22,16,18,.97),rgba(9,8,9,.98));box-shadow:0 0 0 1px rgba(209,17,43,.06),0 0 30px rgba(209,17,43,.12)}
+.composer textarea{width:100%;min-height:66px;max-height:130px;padding:5px 2px;font-size:17px}
+.composer-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;width:100%}
+.composer-hints{display:flex;flex-direction:column;gap:5px;color:#c5b9bc;font-size:12px}
+.composer-hints small{color:#9b8f92;font:11px/1.4 'DM Mono',monospace}
+.send{width:166px;height:58px;flex:0 0 166px;border:1px solid #ff647b;border-radius:18px;background:linear-gradient(110deg,#ff4d6a,#d1112b);box-shadow:0 0 24px rgba(255,45,79,.35);font-size:16px;font-weight:800}
+.send:after{content:none}
+.chat-disclaimer{margin:12px 0 0;color:#81777a;font-size:11px}
+.hero,.mode-grid{transition:opacity .25s ease,transform .25s ease}
+.content.chat-active .hero,.content.chat-active .mode-grid{display:none}
+.content.chat-active .chat-area{flex:1;min-height:0;padding:10px 0 16px}
+.content.chat-active .composer-zone{margin-top:auto}
+.chat-thread{overflow:visible}
+.chat-thread .bubble{font-size:15px;line-height:1.75}
+.chat-thread .message.ai .bubble{background:transparent;border:0;border-left:2px solid #d1112b;border-radius:0;padding:4px 16px;max-width:calc(100% - 48px)}
+.chat-thread .message.user .bubble{background:#1c1014;border-color:#5c2432;border-radius:18px 5px 18px 18px}
+.chat-disclaimer .creator-credit{display:inline}
+@media(max-width:620px){
+ .topbar{height:88px;flex-basis:88px;padding:0 18px}
+ .mobile-menu{width:62px;height:62px;border-radius:19px}
+ .status-pill{min-width:0;flex:1;min-height:62px;padding:0 17px;font-size:14px;border-radius:20px}
+ .content{padding:14px 18px 22px;min-height:calc(100dvh - 88px)}
+ .hero{padding:16px 0 8px}
+ .hero-logo{width:min(64vw,280px);margin-bottom:10px}
+ .hero-kicker{gap:9px;margin:8px 0 22px;font-size:9px;letter-spacing:2.5px}
+ .hero-kicker span{width:23px}
+ .hero-title{font-size:clamp(42px,11vw,58px)!important;line-height:1.12!important;letter-spacing:-1.2px!important}
+ .hero-copy{font-size:16px;line-height:1.75;margin:24px auto 21px;padding:0 2px}
+ .mode-grid{width:100%;gap:10px;margin:14px auto 30px}
+ .mode-card{min-height:62px;padding:10px 7px;gap:7px}
+ .mode-card strong{font-size:14px}
+ .mode-icon{font-size:19px}
+ .composer-zone{padding-top:10px}
+ .composer{min-height:158px;padding:16px 15px 13px;border-radius:24px}
+ .composer textarea{min-height:65px;font-size:16px}
+ .composer-hints{font-size:11px}
+ .composer-hints small{font-size:10px}
+ .send{width:132px;height:54px;flex-basis:132px;border-radius:16px}
+ .chat-disclaimer{font-size:10px}
+ .content.chat-active .chat-area{min-height:0}
+}
+@media(max-width:370px){.mode-card strong{font-size:12px}.hero-title{font-size:40px!important}.send{width:112px;flex-basis:112px}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+
 </style>
 </head>
 <body>
@@ -143,12 +217,13 @@ body{background:radial-gradient(ellipse at 50% 20%,#26070d66,transparent 42%),#0
     <div class="top-actions"><a class="install-app" id="androidApkBtn" href="https://github.com/foltynfaninroblox-ctrl/darkmind-ai/actions/runs/46400645310" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Get Android APK</a><button class="install-app" id="installAppBtn" type="button" hidden>Install app</button><button class="icon-btn" type="button" aria-label="Appearance">◐</button><span class="status-pill"><span class="status-dot"></span>Online</span></div>
   </header>
   <main class="content">
-    <section class="hero"><img class="hero-logo" src="/darkcore-icon.svg" alt="DARKCORE AI emblem"><p class="hero-kicker"><span></span> YOUR INTELLIGENCE WORKSPACE <span></span></p><h1 class="hero-title">Think deeper.<br><em>Build beyond.</em></h1><p class="hero-copy">Meet DARKCORE AI — a focused workspace for ideas, research, writing and code. Connect an AI provider to enable live AI responses.</p></section>
+    <section class="hero"><img class="hero-logo" src="/darkcore-icon.svg" alt="DARKCORE AI emblem"><p class="hero-kicker"><span></span> YOUR INTELLIGENCE WORKSPACE <span></span></p><h1 class="hero-title">Think deeper.<br><em>Build beyond.</em></h1><p class="hero-copy">Meet DARKCORE AI — a focused workspace for ideas, research, writing and code. Connect an AI provider to enable live AI responses.</p><p class="hero-credit">Made by Ivan James Espino</p></section>
     <section class="mode-grid" aria-label="Assistant modes">
       <button class="mode-card selected" type="button" data-prompt="Act as my coding assistant. Help me write, explain, and debug code."><span class="mode-icon">‹/›</span><span><strong>Coding</strong><small>Write · Debug · Explain</small></span></button>
       <button class="mode-card" type="button" data-prompt="Research this topic carefully. Separate verified facts from uncertainty."><span class="mode-icon">⌕</span><span><strong>Research</strong><small>Learn · Explore · Discover</small></span></button>
       <button class="mode-card" type="button" data-prompt="Help me brainstorm creative ideas and develop the strongest one."><span class="mode-icon">✧</span><span><strong>Brainstorm</strong><small>Imagine · Create · Design</small></span></button>
       <button class="mode-card" type="button" data-prompt="Help me write, improve, and polish text. Match the tone and format I request."><span class="mode-icon">✎</span><span><strong>Writing</strong><small>Draft · Refine · Create</small></span></button>
+      <button class="mode-card" type="button" data-prompt="Act as a Roblox Luau specialist. Write safe, clear Luau code for Roblox Studio experiences I own, explain where scripts belong, and help debug them."><span class="mode-icon">⌘</span><span><strong>Roblox Luau</strong><small>Studio · Scripts · Debug</small></span></button>
     </section>
     <section class="chat-area" id="chatScroll">
       <div class="chat-empty" id="chatEmpty"><div class="chat-empty-mark">D</div><h2>Ready when you are.</h2><p>Ask DARKCORE to code, research, create, or bring your next idea to life.</p><div class="prompt-suggestions"><button type="button" data-prompt="Make me a Roblox Studio Lua script">Make a Roblox script</button><button type="button" data-prompt="Help me debug my code">Debug my code</button><button type="button" data-prompt="Explain a coding concept simply">Explain a concept</button></div></div>
@@ -193,6 +268,7 @@ const conversationHistory = [];
 
 function resetChat() {
   chat.replaceChildren();
+  document.querySelector(".content")?.classList.remove("chat-active");
   conversationHistory.length = 0;
   chatEmpty.hidden = false;
   chatDrawer.hidden = true;
@@ -359,6 +435,7 @@ function extractAnswer(data) {
 }
 
 async function send(message) {
+  document.querySelector(".content")?.classList.add("chat-active");
   chatEmpty.hidden = true;
   addMessage(message, "user");
   conversationHistory.push({role:"user", text:message});
