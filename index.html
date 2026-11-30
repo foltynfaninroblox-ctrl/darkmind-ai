@@ -461,6 +461,17 @@ function addMessage(text, role, extraClass="") {
 function renderAssistantResponse(target, text) {
   target.replaceChildren();
   const parts = text.split(/```/);
+  // Treat every fenced block in one assistant reply as one complete script.
+  const fullScript = parts
+    .filter((part, index) => index % 2 === 1)
+    .map(part => {
+      const newline = part.indexOf("\n");
+      const firstLine = newline < 0 ? "" : part.slice(0, newline).trim();
+      const hasLanguage = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine);
+      return hasLanguage ? part.slice(newline + 1) : part;
+    })
+    .join("\n\n")
+    .trim();
   parts.forEach((part, index) => {
     if (index % 2 === 0) {
       if (part) {
@@ -487,18 +498,28 @@ function renderAssistantResponse(target, text) {
     copy.type = "button";
     copy.textContent = "Copy";
     copy.addEventListener("click", async () => {
+      const scriptToCopy = fullScript || codeText;
+      let helper;
       try {
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(codeText);
-        else {
-          const helper = document.createElement("textarea");
-          helper.value = codeText; helper.style.position = "fixed"; helper.style.opacity = "0";
-          document.body.append(helper); helper.select();
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(scriptToCopy);
+        } else {
+          helper = document.createElement("textarea");
+          helper.value = scriptToCopy;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.left = "-9999px";
+          document.body.append(helper);
+          helper.select();
           if (!document.execCommand("copy")) throw new Error("Copy unavailable");
-          helper.remove();
         }
         copy.textContent = "Copied!";
-      } catch { copy.textContent = "Select code to copy"; }
-      setTimeout(() => copy.textContent = "Copy", 1600);
+      } catch {
+        copy.textContent = "Copy unavailable";
+      } finally {
+        helper?.remove();
+        setTimeout(() => copy.textContent = "Copy", 1600);
+      }
     });
     actions.append(copy);
     const extensions = {lua:"lua",luau:"luau",python:"py",py:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",tsx:"tsx",jsx:"jsx",html:"html",css:"css",scss:"scss",json:"json",java:"java",kotlin:"kt",swift:"swift",c:"c",cpp:"cpp",csharp:"cs",cs:"cs",go:"go",golang:"go",rust:"rs",rs:"rs",php:"php",ruby:"rb",rb:"rb",bash:"sh",sh:"sh",shell:"sh",sql:"sql",yaml:"yml",yml:"yml",xml:"xml",dart:"dart",r:"r",scala:"scala",perl:"pl",pl:"pl",haskell:"hs",hs:"hs",elixir:"ex",ex:"ex",vue:"vue",svelte:"svelte",dockerfile:"dockerfile",makefile:"makefile",graphql:"graphql",toml:"toml",markdown:"md",md:"md"};
