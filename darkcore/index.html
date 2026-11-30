@@ -132,6 +132,30 @@ button,textarea,input,select{font:inherit}
  .hero p{font-size:15px;line-height:1.75}
 }
 
+
+/* Mobile breathing room + smaller brand emblem */
+.hero{max-width:1080px}
+.hero-emblem{width:min(230px,52vw);margin:0 auto 14px}
+@media(max-width:700px){
+  .top{padding-left:18px;padding-right:18px}
+  .hero{width:calc(100% - 28px);max-width:620px;margin:24px auto 30px;padding:0}
+  .hero-emblem{width:min(205px,52vw);margin:0 auto 14px}
+  .eyebrow{margin:12px auto 26px}
+  .hero h1{font-size:clamp(40px,7.5vw,54px);line-height:1.13;margin-bottom:22px}
+  .hero p{max-width:560px;font-size:clamp(16px,2.9vw,19px);line-height:1.7;margin:0 auto 28px}
+  .chips{gap:12px;max-width:560px}
+  .chip{min-height:56px;padding:11px 14px}
+  .chatwrap{width:calc(100% - 28px);max-width:760px;margin:24px auto 24px}
+  .composer{padding:17px 18px 16px}
+}
+@media(max-width:390px){
+  .hero{width:calc(100% - 24px);margin:20px auto 26px}
+  .hero-emblem{width:min(180px,52vw)}
+  .hero h1{font-size:40px}
+  .hero p{font-size:15px;line-height:1.65}
+  .chatwrap{width:calc(100% - 24px)}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/></svg></div>DARKCORE <span style="color:#fb536b">AI</span></div>
