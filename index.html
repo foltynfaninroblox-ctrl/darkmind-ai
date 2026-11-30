@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#090506">
 <meta name="description" content="DARKCORE AI — your AI assistant for Roblox scripting, coding, and creative problem-solving.">
 <title>DARKCORE AI — Build. Hack. Create.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Header treatment inspired by the approved DARKCORE concept */
 :root{color-scheme:dark;--bg:#090506;--panel:#13090b;--panel2:#1b0b0e;--line:#4a171f;--red:#f01835;--red2:#ff4055;--text:#faf7f8;--muted:#aaa0a4;--glow:0 0 34px #f0183526}
@@ -269,6 +272,20 @@ body{background:#070709;color:#f6f2f4}
  .chat-composer{min-height:66px;border-radius:19px}
  .chat-thread .message.ai .bubble{padding:9px 11px}
 }
+
+
+
+/* DARKCORE typography refresh: premium futuristic headings, highly readable UI, clean code */
+:root{--font-ui:'Inter',ui-sans-serif,system-ui,sans-serif;--font-display:'Space Grotesk','Inter',ui-sans-serif,sans-serif;--font-code:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace}
+body{font-family:var(--font-ui)}
+button,textarea,input,select{font-family:var(--font-ui)}
+.brand,.chat-topbar:after,h1,.chat-empty h2,.assistant-title,.eyebrow,.cta,.feature strong{font-family:var(--font-display)}
+.brand{font-weight:700;letter-spacing:-1.35px}
+h1{font-weight:700;letter-spacing:-.055em;line-height:1.02}
+.chat-empty h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.045em}
+.chat-thread .bubble,.chat-composer textarea,.hero p,.intro,.tagline,.chat-disclaimer{font-family:var(--font-ui)}
+.code-card pre,.code-head,.code-actions button{font-family:var(--font-code)}
+@media(max-width:650px){h1{letter-spacing:-.045em}}
 
 </style>
 </head>
