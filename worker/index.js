@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = [
   "FINAL CHECK: Before responding, check that the answer addresses every part of the request, follows the user's constraints, is internally consistent, and does not claim more than was actually done."
 ].join("\n");
 
-const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 
 function json(data, status, cors) {
   return new Response(JSON.stringify(data), {
