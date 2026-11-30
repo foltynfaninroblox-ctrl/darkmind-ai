@@ -19,8 +19,10 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = req.body && typeof req.body === "object" ? req.body : {};
-    if (typeof body.message !== "string" || !body.message.trim()) {
-      return res.status(400).json({ error: "Please enter a message." });
+    const hasMessage = typeof body.message === "string" && body.message.trim();
+    const hasAttachments = Array.isArray(body.attachments) && body.attachments.length > 0;
+    if (!hasMessage && !hasAttachments) {
+      return res.status(400).json({ error: "Please enter a message or attach a file." });
     }
 
     const upstream = await fetch("https://darkmind-ai-api.foltynfaninroblox.workers.dev/", {
@@ -94,4 +96,4 @@ module.exports = async function handler(req, res) {
   }
 };
 
-module.exports.config = { maxDuration: 120 };
+module.exports.config = { api: { bodyParser: { sizeLimit: "8mb" } }, maxDuration: 120 };
