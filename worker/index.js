@@ -87,7 +87,7 @@ export default {
 
     const attachmentParts = [];
     let totalAttachmentBytes = 0;
-    const allowedBinaryTypes = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf"]);
+    const allowedBinaryTypes = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf", "video/mp4"]);
     for (const file of attachments) {
       if (!file || typeof file !== "object" || typeof file.name !== "string") {
         return json({ error: "One of the attached files is invalid." }, 400, cors);
@@ -100,7 +100,8 @@ export default {
         }
         const estimatedBytes = Math.floor(file.data.length * 3 / 4);
         totalAttachmentBytes += estimatedBytes;
-        if (estimatedBytes > 1.6 * 1024 * 1024) return json({ error: name + " is too large. Images and PDFs must be 1.5 MB or smaller." }, 413, cors);
+        if (mimeType === "video/mp4" && estimatedBytes > 4 * 1024 * 1024) return json({ error: name + " is too large. MP4 videos must be 4 MB or smaller." }, 413, cors);
+        if (mimeType !== "video/mp4" && estimatedBytes > 1.6 * 1024 * 1024) return json({ error: name + " is too large. Images and PDFs must be 1.5 MB or smaller." }, 413, cors);
         attachmentParts.push({ inline_data: { mime_type: mimeType, data: file.data } });
       } else if (mimeType === "text/plain" && typeof file.text === "string") {
         const text = file.text.slice(0, 150000);
@@ -109,7 +110,7 @@ export default {
       } else {
         return json({ error: "Unsupported file type for " + name + ". Use PNG, JPG, WEBP, PDF, or text/code files." }, 415, cors);
       }
-      if (totalAttachmentBytes > 2.8 * 1024 * 1024) return json({ error: "Attachments exceed the 2.5 MB total limit." }, 413, cors);
+      if (totalAttachmentBytes > 4.5 * 1024 * 1024) return json({ error: "Attachments exceed the 4.5 MB total limit." }, 413, cors);
     }
 
     const supplied = Array.isArray(body?.history) ? body.history : [];
