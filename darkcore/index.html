@@ -103,6 +103,35 @@ button,textarea,input,select{font:inherit}
  .send{min-width:92px;min-height:48px;height:48px;padding:0 14px;font-size:16px}
  .hint{font-size:12px}
 }
+
+/* Airier homepage + sharper logo presentation */
+.hero{max-width:900px;margin:44px auto 46px;padding:0 12px}
+.hero-emblem{width:min(310px,68vw);margin:0 auto 18px;filter:drop-shadow(0 0 18px #f0183530)}
+.hero-emblem img{width:100%;height:auto;max-width:100%;object-fit:contain;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0)}
+.eyebrow{margin:18px auto 42px}
+.hero h1{font-size:clamp(52px,6.4vw,76px);line-height:1.14;margin:0 auto 30px}
+.hero p{max-width:760px;line-height:1.8;margin:0 auto 44px}
+.chips{gap:18px;max-width:780px}
+.chip{min-height:68px;padding:14px 22px}
+.chatwrap{margin:34px auto 32px}
+@media(max-width:700px){
+ .hero{width:calc(100% - 36px);margin:34px auto 38px;padding:0 4px}
+ .hero-emblem{width:min(300px,70vw);margin:0 auto 20px}
+ .eyebrow{margin:16px auto 38px;letter-spacing:2px}
+ .hero h1{font-size:clamp(44px,8.2vw,60px);line-height:1.16;margin-bottom:28px}
+ .hero p{font-size:clamp(16px,3.1vw,20px);line-height:1.8;margin-bottom:38px}
+ .chips{gap:14px}
+ .chip{min-height:60px;padding:12px 14px}
+ .chatwrap{margin:30px auto 28px}
+}
+@media(max-width:390px){
+ .hero{width:calc(100% - 32px);margin:30px auto 34px}
+ .hero-emblem{width:min(270px,70vw)}
+ .eyebrow{font-size:10px;letter-spacing:1.6px;margin-bottom:32px}
+ .hero h1{font-size:43px}
+ .hero p{font-size:15px;line-height:1.75}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/></svg></div>DARKCORE <span style="color:#fb536b">AI</span></div>
