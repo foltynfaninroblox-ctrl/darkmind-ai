@@ -27,21 +27,16 @@ class MainActivity : Activity() {
         web.settings.loadsImagesAutomatically = true
         web.settings.useWideViewPort = true
         web.settings.loadWithOverviewMode = true
-        web.settings.javaScriptCanOpenWindowsAutomatically = false
         web.webChromeClient = WebChromeClient()
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val host = request.url.host ?: return true
-                return !(host == "darkcore-ai-git-main-jamesespino042-4458.vercel.app" ||
-                         host.endsWith(".vercel.app"))
+                return !(host == "darkcore-ai.vercel.app" || host.endsWith(".vercel.app"))
             }
         }
         setContentView(web)
-        if (savedInstanceState == null) {
-            web.loadUrl("https://darkcore-ai-git-main-jamesespino042-4458.vercel.app/darkcore/")
-        } else {
-            web.restoreState(savedInstanceState)
-        }
+        if (savedInstanceState == null) web.loadUrl("https://darkcore-ai.vercel.app/")
+        else web.restoreState(savedInstanceState)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
