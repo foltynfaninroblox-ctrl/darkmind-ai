@@ -8,7 +8,7 @@
 <title>DARKCORE AI — Build. Hack. Create.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Header treatment inspired by the approved DARKCORE concept */
 :root{color-scheme:dark;--bg:#090506;--panel:#13090b;--panel2:#1b0b0e;--line:#4a171f;--red:#f01835;--red2:#ff4055;--text:#faf7f8;--muted:#aaa0a4;--glow:0 0 34px #f0183526}
@@ -339,6 +339,54 @@ h1{font-size:clamp(43px,11vw,66px);letter-spacing:-1.5px;margin:22px 0 18px}
 }
 @media(max-width:360px){.connected-pill{font-size:11px;padding:0 9px}.mode-pill{font-size:14px}}
 
+
+/* Approved screenshot match — condensed display typography, original DARKCORE emblem */
+body{background:#050506!important;font-family:Roboto,Arial,sans-serif!important}
+body:before{opacity:.08!important;background-size:54px 54px!important}
+header{height:112px!important;padding:0 max(26px,calc((100vw - 1180px)/2))!important;border:0!important;border-radius:0!important;background:#050506!important;box-shadow:none!important}
+header .menu{width:62px!important;height:62px!important;border-radius:19px!important;background:#0e0d0f!important;border:1px solid #272126!important}
+.connected-pill{min-height:64px!important;padding:0 25px!important;border:1px solid #68202f!important;border-radius:20px!important;background:#0d0b0d!important;box-shadow:0 0 22px #f0183520!important;font-family:Roboto,Arial,sans-serif!important;font-size:clamp(14px,2.1vw,23px)!important;font-weight:500!important;color:#f4eef0!important}
+.connected-pill .pulse{width:12px!important;height:12px!important;flex:0 0 12px!important}
+main{max-width:1120px!important;padding:24px 34px 90px!important;text-align:center!important}
+.hero{max-width:980px!important;margin:0 auto!important;padding:0 0 18px!important}
+.hero-emblem{width:min(420px,64vw)!important;height:auto!important;margin:0 auto 12px!important;filter:drop-shadow(0 0 24px #ff183c45)!important;animation:none!important}
+.hero-emblem img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}
+.eyebrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:17px!important;border:0!important;background:transparent!important;padding:0!important;margin:0 auto 28px!important;color:#f34a68!important;font:600 15px/1.4 'DM Mono',monospace!important;letter-spacing:4px!important}
+.eyebrow-line{display:block!important;width:38px!important;height:2px!important;background:#f01835!important}
+h1{margin:24px auto 24px!important;font:700 clamp(54px,8vw,88px)/1.06 'Oswald',Impact,sans-serif!important;letter-spacing:-1.3px!important;color:#f8f6f6!important;text-align:center!important}
+h1 .accent{display:block!important;margin-top:0!important;font:700 inherit!important;font-family:'Oswald',Impact,sans-serif!important;font-style:normal!important;background:linear-gradient(90deg,#ff617c,#f01843)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.hero p{max-width:820px!important;margin:0 auto!important;color:#d0c9cc!important;font:400 clamp(18px,2.5vw,28px)/1.65 'Roboto',Arial,sans-serif!important}
+.mode-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;max-width:760px!important;margin:38px auto 0!important}
+.mode-pill{min-height:74px!important;border:1px solid #67202e!important;border-radius:999px!important;background:#080709!important;color:#f3eef0!important;font:500 clamp(16px,2.2vw,23px)/1.2 'Roboto',Arial,sans-serif!important;box-shadow:0 0 16px #e91d3a12!important}
+.mode-pill:last-child{grid-column:2!important}
+.mode-pill:hover{border-color:#f01843!important;box-shadow:0 0 22px #f0183533!important}
+.hero-start{display:none!important}
+.features{display:none!important}
+.assistant{display:none!important}
+.powered{margin:16px auto 0!important;text-align:center!important;color:#999095!important;font:400 15px/1.6 'Roboto',Arial,sans-serif!important}
+.creator-credit{font-family:'DM Mono',monospace!important}
+.chat-screen{background:#050506!important}
+.chat-topbar{background:#050506!important}
+.chat-composer{border:1px solid #64202c!important;border-radius:24px!important;background:#100d10!important;box-shadow:0 0 26px #f0183518!important}
+.chat-composer textarea{font-family:'Roboto',Arial,sans-serif!important;font-size:20px!important}
+.chat-composer .send{background:linear-gradient(120deg,#ff4968,#ed1740)!important;border-radius:17px!important;box-shadow:0 0 25px #f0183540!important}
+.chat-disclaimer{font-family:'DM Mono',monospace!important}
+@media(max-width:600px){
+ header{height:84px!important;padding:0 16px!important}
+ header .menu{width:50px!important;height:50px!important;border-radius:15px!important}
+ .connected-pill{min-height:50px!important;padding:0 13px!important;gap:8px!important;border-radius:15px!important;font-size:13px!important}
+ .connected-pill .pulse{width:9px!important;height:9px!important;flex-basis:9px!important}
+ main{padding:16px 16px 70px!important}
+ .hero-emblem{width:min(350px,82vw)!important;margin-bottom:8px!important}
+ .eyebrow{font-size:11px!important;letter-spacing:2.2px!important;gap:9px!important;margin-bottom:20px!important}
+ .eyebrow-line{width:22px!important}
+ h1{font-size:clamp(46px,12vw,66px)!important;letter-spacing:-.8px!important;margin:18px auto 18px!important}
+ .hero p{font-size:17px!important;line-height:1.65!important}
+ .mode-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;margin-top:27px!important}
+ .mode-pill{min-height:59px!important;font-size:16px!important}
+ .mode-pill:last-child{grid-column:1 / -1!important;justify-self:center!important;width:48%!important}
+}
+
 </style>
 </head>
 <body>
@@ -347,13 +395,7 @@ h1{font-size:clamp(43px,11vw,66px);letter-spacing:-1.5px;margin:22px 0 18px}
 <nav class="site-menu" id="siteMenu" aria-label="Main navigation" hidden><a href="#home">⌂ Home</a><a href="#assistant">✦ Chat with AI</a><a href="#features">⌘ Features</a><button type="button" id="closeMenu">Close menu ×</button></nav>
 <main>
 <section class="hero">
-<div class="hero-emblem" aria-label="DARKCORE AI emblem">
-<svg viewBox="0 0 320 320" role="img" aria-hidden="true">
-<defs><radialGradient id="coreGlow"><stop stop-color="#ff536e" stop-opacity=".5"/><stop offset=".58" stop-color="#790d24" stop-opacity=".2"/><stop offset="1" stop-color="#090507" stop-opacity="0"/></radialGradient><linearGradient id="sigil" x1="55" y1="25" x2="260" y2="290"><stop stop-color="#ff9ca9"/><stop offset=".45" stop-color="#f21c43"/><stop offset="1" stop-color="#650719"/></linearGradient><filter id="blurGlow"><feGaussianBlur stdDeviation="5"/></filter></defs>
-<circle cx="160" cy="160" r="142" fill="url(#coreGlow)"/><circle cx="160" cy="160" r="128" stroke="#a91531" stroke-opacity=".6" stroke-width="1.5"/><circle cx="160" cy="160" r="113" stroke="#ff3857" stroke-opacity=".4" stroke-dasharray="3 8"/>
-<g fill="none" stroke="url(#sigil)" stroke-linecap="round" stroke-linejoin="round"><path d="M160 24 178 58 204 44 210 78 244 76 231 108 262 126 233 149 249 182 211 183 202 220 173 199 160 236 145 200 113 220 107 183 70 183 87 150 57 126 88 107 76 76 111 78 117 44 143 58Z" stroke-width="3"/><path d="M160 66 194 92 215 127 202 170 160 203 118 170 105 127 126 92Z" stroke-width="2.4"/><path d="M121 133 145 120 160 131 175 120 199 133 188 164 160 180 132 164Z" stroke-width="3"/><path d="M133 146 149 143M171 143 187 146" stroke-width="5"/><path d="M144 166Q160 179 176 166" stroke-width="3"/><path d="M160 97V122M160 181V210M96 160H121M199 160H224" stroke-width="2"/></g>
-<circle cx="160" cy="151" r="48" stroke="#ff2448" stroke-opacity=".7" stroke-width="2" filter="url(#blurGlow)"/><circle cx="160" cy="151" r="35" stroke="#ff536e" stroke-opacity=".75" stroke-width="1.5"/><path d="M160 130 166 145 182 151 166 157 160 173 154 157 138 151 154 145Z" fill="#ff7185"/><text x="160" y="267" fill="#f8e8eb" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="bold" letter-spacing="2">DARKCORE</text><text x="160" y="290" fill="#ff3655" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-weight="bold" letter-spacing="5">AI</text>
-</svg></div>
+<div class="hero-emblem"><img src="data:image/webp;base64,UklGRvBHAABXRUJQVlA4IORHAABQIgGdASp8AXcBPmEskkYkIqGhKjJrqIAMCWIDxX3txrrDY3+N5r/WXmD9Z/g/2l/fvmI/tdzP" alt="DARKCORE AI crimson emblem"></div>
 <div class="eyebrow"><span class="eyebrow-line"></span> YOUR INTELLIGENCE WORKSPACE <span class="eyebrow-line"></span></div>
 <h1>Think deeper.<span class="accent">Build beyond.</span></h1>
 <p>Meet DARKCORE AI — a focused workspace for ideas, research, writing and code.</p>
