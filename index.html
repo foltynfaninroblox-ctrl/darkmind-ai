@@ -494,6 +494,7 @@ newChatBtn.addEventListener("click", resetChat);
 drawerNewChatBtn.addEventListener("click", resetChat);
 plusBtn.addEventListener("click", () => { quickMenu.hidden = !quickMenu.hidden; });
 document.querySelectorAll("[data-prompt]").forEach(item => item.addEventListener("click", () => {
+  openChat();
   input.value = item.dataset.prompt || "";
   input.dispatchEvent(new Event("input", {bubbles:true}));
   quickMenu.hidden = true;
