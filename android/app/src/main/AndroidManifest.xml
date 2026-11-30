@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="DARKCORE AI"
+        android:icon="@drawable/ic_darkcore"
+        android:roundIcon="@drawable/ic_darkcore"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
