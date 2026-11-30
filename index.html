@@ -81,6 +81,43 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
  .send:after{content:'Send  ↑'}
 }
 
+/* Premium DARKCORE visual refresh; backend and chat logic intentionally untouched */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+body{background:radial-gradient(ellipse at 50% 20%,#26070d66,transparent 42%),#070607}
+.app-shell{grid-template-columns:0 minmax(0,1fr)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:286px;transform:translateX(-105%);transition:transform .24s ease;box-shadow:18px 0 45px #000b}
+.sidebar.open{transform:translateX(0)}
+.topbar{height:88px;flex-basis:88px;padding:0 clamp(18px,5vw,64px);border:0;background:transparent}
+.mobile-menu{display:grid;place-items:center;width:56px;height:56px;border:1px solid #30262a;border-radius:17px;background:#100d0f;font-size:23px}
+.top-left{width:100%;gap:clamp(18px,8vw,68px)}
+.status-pill{min-height:56px;flex:1;max-width:650px;justify-content:center;border:1px solid #57202c;border-radius:19px;background:#100c0f;font-size:15px;box-shadow:0 0 24px #e7193820}
+.top-actions{display:none}
+.content{width:min(920px,100%);padding:28px clamp(18px,5vw,58px) 24px}
+.hero{text-align:center;padding:8px 0 18px}
+.hero-art{width:clamp(190px,38vw,310px);height:clamp(190px,38vw,310px);margin:0 auto 10px;display:grid;place-items:center;position:relative}
+.hero-art:before{content:"";position:absolute;inset:7%;border:1px solid #8e2034;border-radius:50%;box-shadow:0 0 40px #f0183540,inset 0 0 35px #f0183520}
+.hero-logo-image{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 0 18px #f0183580)}
+.hero-kicker{display:flex;align-items:center;justify-content:center;gap:14px;color:#ff4565;font:700 12px 'DM Mono',monospace;letter-spacing:4px;margin:12px 0 28px}
+.hero-kicker span{width:38px;height:2px;background:#f01848;box-shadow:0 0 12px #f01848}
+.hero-title{margin:0;font:700 clamp(44px,8vw,70px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-2px;color:#fff}
+.hero-title em{color:#ff5271;font-weight:600}
+.hero-description{max-width:690px;margin:28px auto 0;color:#c7bdc1;font-size:clamp(15px,2.4vw,20px);line-height:1.75}
+.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px auto 34px;width:min(620px,100%)}
+.mode-card{min-height:70px;justify-content:center;gap:13px;padding:14px 18px;border:1px solid #54202d;border-radius:999px;background:#0c0a0c;text-align:center;box-shadow:inset 0 0 18px #f0183505}
+.mode-card strong{font-size:16px;font-weight:600}.mode-card small{display:none}.mode-icon{font-size:21px;color:#eee}
+.mode-card:hover,.mode-card.selected{border-color:#8b2a40;background:#120b0e;box-shadow:0 0 22px #f018351c}
+.chat-area{min-height:110px;flex:1}.chat-empty{display:none}
+.composer-zone{width:100%;padding-top:12px}
+.composer{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:20px 22px;border:1px solid #54202d;border-radius:26px;background:linear-gradient(145deg,#151113,#0e0b0d);box-shadow:0 0 30px #f0183518}
+.composer textarea{width:100%;min-height:48px;padding:4px 0;font-size:17px}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.composer-hints{display:flex;flex-direction:column;gap:4px;color:#d1c7cb;font-size:12px}
+.composer-hints small{font:11px 'DM Mono',monospace;color:#8e8388}
+.send{width:auto;min-width:148px;height:58px;flex:0 0 auto;padding:0 25px;border-radius:17px;font-size:17px;font-weight:800;color:#25070e}
+.plus-btn{display:none}
+.chat-disclaimer{margin-top:14px;font-size:11px}
+@media(max-width:620px){.topbar{height:82px;min-height:82px;padding:0 22px}.mobile-menu{width:54px;height:54px}.status-pill{min-height:54px;font-size:14px}.content{padding:22px 24px 24px;min-height:calc(100dvh - 82px)}.hero{padding:8px 0 16px}.hero-art{width:220px;height:220px;margin-bottom:10px}.hero-kicker{font-size:10px;letter-spacing:3px;gap:9px;margin:10px 0 26px}.hero-kicker span{width:24px}.hero-title{font-size:clamp(42px,11vw,58px);letter-spacing:-1.8px}.hero-description{font-size:15px;line-height:1.8;margin-top:24px}.mode-grid{gap:12px;margin:22px auto 32px}.mode-card{min-height:66px;padding:10px 8px}.mode-card strong{font-size:15px}.composer{padding:18px 18px 16px;border-radius:24px}.composer textarea{font-size:16px;min-height:46px}.send{min-width:132px;height:56px;font-size:16px}.composer-hints{font-size:11px}.composer-hints small{font-size:10px}}
+@media(max-width:390px){.content{padding-left:17px;padding-right:17px}.hero-art{width:190px;height:190px}.hero-kicker{letter-spacing:2px}.mode-card strong{font-size:14px}.send{min-width:112px}}
 </style>
 </head>
 <body>
@@ -108,10 +145,10 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <main class="content">
     <section class="hero"><img class="hero-logo" src="/darkcore-icon.svg" alt="DARKCORE AI emblem"><p class="hero-kicker"><span></span> YOUR INTELLIGENCE WORKSPACE <span></span></p><h1 class="hero-title">Think deeper.<br><em>Build beyond.</em></h1><p class="hero-copy">Meet DARKCORE AI — a focused workspace for ideas, research, writing and code. Connect an AI provider to enable live AI responses.</p></section>
     <section class="mode-grid" aria-label="Assistant modes">
-      <button class="mode-card selected" type="button" data-prompt="Act as my coding assistant. Help me write, explain, and debug code."><span class="mode-icon">‹/›</span><span><strong>Code</strong><small>Write · Debug · Explain</small></span></button>
+      <button class="mode-card selected" type="button" data-prompt="Act as my coding assistant. Help me write, explain, and debug code."><span class="mode-icon">‹/›</span><span><strong>Coding</strong><small>Write · Debug · Explain</small></span></button>
       <button class="mode-card" type="button" data-prompt="Research this topic carefully. Separate verified facts from uncertainty."><span class="mode-icon">⌕</span><span><strong>Research</strong><small>Learn · Explore · Discover</small></span></button>
-      <button class="mode-card" type="button" data-prompt="Help me brainstorm creative ideas and develop the strongest one."><span class="mode-icon">✧</span><span><strong>Creative</strong><small>Imagine · Create · Design</small></span></button>
-      <button class="mode-card" type="button" data-prompt="Help me create a Roblox Studio Lua/Luau script. Explain where each script belongs."><span class="mode-icon">⬡</span><span><strong>Roblox</strong><small>Scripts · Ideas · More</small></span></button>
+      <button class="mode-card" type="button" data-prompt="Help me brainstorm creative ideas and develop the strongest one."><span class="mode-icon">✧</span><span><strong>Brainstorm</strong><small>Imagine · Create · Design</small></span></button>
+      <button class="mode-card" type="button" data-prompt="Help me write, improve, and polish text. Match the tone and format I request."><span class="mode-icon">✎</span><span><strong>Writing</strong><small>Draft · Refine · Create</small></span></button>
     </section>
     <section class="chat-area" id="chatScroll">
       <div class="chat-empty" id="chatEmpty"><div class="chat-empty-mark">D</div><h2>Ready when you are.</h2><p>Ask DARKCORE to code, research, create, or bring your next idea to life.</p><div class="prompt-suggestions"><button type="button" data-prompt="Make me a Roblox Studio Lua script">Make a Roblox script</button><button type="button" data-prompt="Help me debug my code">Debug my code</button><button type="button" data-prompt="Explain a coding concept simply">Explain a concept</button></div></div>
@@ -119,7 +156,7 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
     </section>
     <div class="composer-zone">
       <div class="quick-menu" id="quickMenu" hidden><button type="button" data-prompt="Make me a Roblox Studio Lua script">Roblox script</button><button type="button" data-prompt="Explain this code step by step">Explain code</button><button type="button" data-prompt="Help me fix an error">Fix an error</button></div>
-      <form class="composer" id="form"><button class="plus-btn" id="plusBtn" type="button" aria-label="Prompt shortcuts">＋</button><textarea id="msg" rows="1" placeholder="Message DARKCORE..." aria-label="Message DARKCORE" required></textarea><button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button></form>
+      <form class="composer" id="form"><textarea id="msg" rows="1" placeholder="Message DARKCORE AI..." aria-label="Message DARKCORE" required></textarea><div class="composer-bottom"><div class="composer-hints"><span>♙ &nbsp;Secure server-side connection</span><small>Enter to send · Shift+Enter for new line</small></div><button class="send" id="sendBtn" type="submit" aria-label="Send message">Send ↑</button></div></form>
       <p class="chat-disclaimer">DARKCORE AI can make mistakes. Check important code before using it.<br><span class="creator-credit">Made by <b>Ivan James Espino</b></span></p>
     </div>
   </main>
