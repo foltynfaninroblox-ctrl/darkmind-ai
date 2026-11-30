@@ -90,6 +90,9 @@ button,textarea,input,select{font:inherit}
 @media(prefers-reduced-motion:reduce){.thinking-mark{animation:none}.chip{transition:none}}
 
 
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result-action{border:1px solid #65202e;background:#160d12;color:#f5e9ed;border-radius:10px;padding:8px 12px;font-size:13px}
+.result-action:hover{border-color:#f3264f;box-shadow:0 0 14px #f3264f30}
 /* Compact composer controls */
 .composer textarea{min-height:76px;font-size:20px}
 .send{min-width:112px;min-height:54px;height:54px;padding:0 22px;border-radius:14px;font-size:18px;line-height:1;white-space:nowrap;flex:0 0 auto}
@@ -277,6 +280,7 @@ async function send(){
   while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const blocks=buffer.split(/\r?\n\r?\n/);buffer=blocks.pop()||'';for(const block of blocks)handleBlock(block);}
   buffer+=decoder.decode();if(buffer.trim())handleBlock(buffer);
   if(!answer)throw new Error('The AI brain returned an empty response. Please try again.');
+  addResultActions(reply,answer);
   conversation.push({role:'user',text:text||'Please analyze the attached files.'},{role:'model',text:answer});while(conversation.length>10)conversation.shift();
  }catch(error){reply.textContent='DARKCORE: '+(error.message||'Connection failed. Please try again.');}
  finally{button.disabled=false;button.textContent='Send ↑';attachBtn.disabled=false;input.focus();}
@@ -284,6 +288,21 @@ async function send(){
 document.querySelector('#send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
 document.querySelector('#newChat').onclick=()=>{messages.innerHTML='';hero.style.display='block';conversation.length=0;selectedFiles.length=0;renderAttachments();input.focus();};
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;input.focus();});
+function addResultActions(reply,answer){
+ const actions=document.createElement('div');actions.className='result-actions';
+ const copy=document.createElement('button');copy.type='button';copy.className='result-action';copy.textContent='Copy result';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(answer);copy.textContent='Copied!';setTimeout(()=>copy.textContent='Copy result',1400);}catch{copy.textContent='Copy unavailable';}};
+ const download=document.createElement('button');download.type='button';download.className='result-action';download.textContent='Download result';
+ download.onclick=()=>{
+  const match=answer.match(/\x60\x60\x60([a-zA-Z0-9_+-]*)\n([\s\S]*?)\x60\x60\x60/);
+  const codeExt={javascript:'js',js:'js',typescript:'ts',ts:'ts',python:'py',py:'py',lua:'lua',luau:'lua',html:'html',css:'css',json:'json',xml:'xml',yaml:'yml',bash:'sh',sh:'sh',sql:'sql',java:'java',csharp:'cs',cpp:'cpp',rust:'rs',go:'go',php:'php',ruby:'rb',markdown:'md',md:'md',text:'txt',txt:'txt'};
+  const ext=match?(codeExt[(match[1]||'').toLowerCase()]||'txt'):'md';
+  const content=match?match[2]:answer;
+  const blob=new Blob([content],{type:ext==='md'?'text/markdown;charset=utf-8':'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='darkcore-edited-result.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ actions.append(copy,download);reply.append(actions);
+}
 document.querySelector('#model').onchange=e=>{if(e.target.value==='provider')add('ai','DARKCORE uses its connected AI brain. Model selection will be available when additional providers are configured.');};
 document.querySelector('#research').onclick=e=>{e.preventDefault();input.value='Research this topic and clearly cite sources: ';input.focus();};
 document.querySelector('#files').onclick=e=>{e.preventDefault();fileInput.click();};
