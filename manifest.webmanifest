@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "DARKCORE AI",
+  "short_name": "DARKCORE",
+  "description": "Your ultimate AI intelligence workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#080607",
+  "theme_color": "#080607",
+  "icons": [
+    {
+      "src": "/darkcore-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
