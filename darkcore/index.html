@@ -222,7 +222,7 @@ const messages=document.querySelector('#messages'),input=document.querySelector(
 const fileInput=document.querySelector('#fileInput'),attachList=document.querySelector('#attachList'),attachBtn=document.querySelector('#attachBtn');
 const conversation=[],selectedFiles=[];
 const MAX_TOTAL_BYTES=2.5*1024*1024,MAX_FILES=4;
-const textExtensions=/\\.(txt|md|csv|json|js|ts|html|css|py|lua|log|xml|ya?ml)$/i;
+const textExtensions=/\.(txt|md|csv|json|js|ts|html|css|py|lua|log|xml|ya?ml)$/i;
 function formatSize(bytes){return bytes<1024*1024?(bytes/1024).toFixed(0)+' KB':(bytes/1024/1024).toFixed(1)+' MB';}
 function add(role,text){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;messages.append(el);hero.style.display='none';return el;}
 function addUserWithFiles(text,files){
@@ -244,8 +244,8 @@ async function handleFiles(fileList){
  const incoming=Array.from(fileList||[]);
  for(const file of incoming){
   if(selectedFiles.length>=MAX_FILES){alert('You can attach up to 4 files per message.');break;}
-  const mime=(file.type||'').toLowerCase(),isImage=['image/png','image/jpeg','image/webp'].includes(mime),isPdf=mime==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'),isText=mime.startsWith('text/')||/\\.(txt|md|csv|json|js|ts|html|css|py|lua|log|xml|ya?ml)$/i.test(file.name);
-  if(!isImage&&!isPdf&&!isText){alert('Unsupported file: '+file.name+'\\nUse PNG, JPG, WEBP, PDF, or a text/code file.');continue;}
+  const mime=(file.type||'').toLowerCase(),isImage=['image/png','image/jpeg','image/webp'].includes(mime),isPdf=mime==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'),isText=mime.startsWith('text/')||/\.(txt|md|csv|json|js|ts|html|css|py|lua|log|xml|ya?ml)$/i.test(file.name);
+  if(!isImage&&!isPdf&&!isText){alert('Unsupported file: '+file.name+'\nUse PNG, JPG, WEBP, PDF, or a text/code file.');continue;}
   if(file.size===0){alert(file.name+' is empty.');continue;}
   if((isImage||isPdf)&&file.size>1.5*1024*1024){alert(file.name+' is too large. Images and PDFs must be 1.5 MB or smaller.');continue;}
   if(isText&&file.size>150*1024){alert(file.name+' is too large. Text/code files must be 150 KB or smaller.');continue;}
@@ -272,8 +272,8 @@ async function send(){
   if(!response.ok){let detail='The AI brain could not answer.';try{const data=await response.json();detail=data.error||detail;}catch{}throw new Error(detail);}
   if(!response.body)throw new Error('The AI brain returned an empty response.');
   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',answer='';
-  const handleBlock=block=>{const raw=block.split(/\\r?\\n/).filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trim()).join('\\n');if(!raw||raw==='[DONE]')return;let event;try{event=JSON.parse(raw);}catch{return;}if(event.error)throw new Error(event.error);if(event.text){answer+=event.text;reply.textContent=answer;}};
-  while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const blocks=buffer.split(/\\r?\\n\\r?\\n/);buffer=blocks.pop()||'';for(const block of blocks)handleBlock(block);}
+  const handleBlock=block=>{const raw=block.split(/\r?\n/).filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trim()).join('\n');if(!raw||raw==='[DONE]')return;let event;try{event=JSON.parse(raw);}catch{return;}if(event.error)throw new Error(event.error);if(event.text){answer+=event.text;reply.textContent=answer;}};
+  while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const blocks=buffer.split(/\r?\n\r?\n/);buffer=blocks.pop()||'';for(const block of blocks)handleBlock(block);}
   buffer+=decoder.decode();if(buffer.trim())handleBlock(buffer);
   if(!answer)throw new Error('The AI brain returned an empty response. Please try again.');
   conversation.push({role:'user',text:text||'Please analyze the attached files.'},{role:'model',text:answer});while(conversation.length>10)conversation.shift();
