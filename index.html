@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/darkcore-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
 <style>
 :root{color-scheme:dark;--bg:#080607;--panel:#100b0d;--panel2:#171012;--line:#45121d;--red:#f01835;--red2:#ff405b;--text:#f7f2f3;--muted:#a99da2;--glow:0 0 28px #f0183530}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -32,6 +33,18 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .chat-area{flex:1;min-height:210px;display:flex;flex-direction:column;justify-content:flex-start;padding:6px 5px 18px;overflow:hidden}.chat-empty{margin:auto;text-align:center;max-width:560px;padding:18px}.chat-empty-mark{width:54px;height:54px;margin:0 auto 10px;border:1px solid #762033;border-radius:50%;display:grid;place-items:center;color:#ff405b;background:#19080d;box-shadow:0 0 24px #f0183535;font-size:28px}.chat-empty h2{margin:0 0 7px;font-size:21px}.chat-empty p{margin:0;color:#a99da2;font-size:13px}.prompt-suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}.prompt-suggestions button{border:1px solid #51212b;border-radius:99px;background:#170d10;padding:8px 12px;color:#e3dadd;font-size:11px}.prompt-suggestions button:hover{border-color:var(--red)}
 .chat-thread{width:min(820px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#702032 transparent}.chat-thread:empty{display:none}.chat-thread .message{display:flex;gap:11px;align-items:flex-start;width:100%}.chat-thread .avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#270c14;border:1px solid #a51b32;color:#ff405b;font-size:12px;box-shadow:0 0 15px #f018352d}.chat-thread .message.user{justify-content:flex-end}.chat-thread .message.user .avatar{display:none}.chat-thread .bubble{max-width:88%;padding:13px 16px;border:1px solid #3d2a30;border-radius:17px;background:linear-gradient(145deg,#171114,#100c0e);color:#eee7e9;overflow-wrap:anywhere;white-space:pre-wrap}.chat-thread .message.user .bubble{background:linear-gradient(120deg,#4a0d1a,#2a0b12);border-color:#852039;border-radius:17px 5px 17px 17px}.chat-thread .message.ai .bubble{max-width:calc(100% - 48px);border-left:2px solid #d91c3c}
 .answer-text{white-space:pre-wrap;overflow-wrap:anywhere}.code-card{margin:12px 0;border:1px solid #682333;border-radius:12px;overflow:hidden;background:#080708;max-width:100%;box-shadow:0 8px 24px #0006}.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#2a1017,#1b0d11);border-bottom:1px solid #4a1b27;color:#e4d6da;font:11px 'DM Mono',monospace}.code-actions{display:flex;gap:7px;flex-wrap:wrap}.code-actions button,.retry-btn{padding:6px 10px;border:1px solid #6a2433;border-radius:8px;background:#34111a;color:#ffe8ec;font-size:11px}.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:12px/1.7 'DM Mono',monospace;color:#f4e9ed;white-space:pre}
+.code-card pre{background:#09080a!important;max-height:390px;overscroll-behavior:contain}
+.code-card pre code.hljs{display:block;padding:0;background:transparent;color:#e9e3e6}
+.code-card .hljs-keyword,.code-card .hljs-selector-tag,.code-card .hljs-literal{color:#ff6682}
+.code-card .hljs-title,.code-card .hljs-title.function_,.code-card .hljs-function .hljs-title{color:#f5bd72}
+.code-card .hljs-string,.code-card .hljs-attr{color:#a8df9a}
+.code-card .hljs-number,.code-card .hljs-symbol,.code-card .hljs-bullet{color:#c6a0f6}
+.code-card .hljs-comment,.code-card .hljs-quote{color:#93888e;font-style:italic}
+.code-card .hljs-built_in,.code-card .hljs-type,.code-card .hljs-class .hljs-title{color:#78c9ed}
+.code-card pre.code-collapsed{max-height:390px;overflow:hidden;mask-image:linear-gradient(#000 78%,transparent)}
+.code-card pre.code-expanded{max-height:none;mask-image:none}
+.code-actions button.show-code-btn{border-color:#8d2c43;background:#481322}
+
 .composer-zone{width:min(920px,100%);margin:0 auto;padding:12px 0 0}.composer{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border:1px solid #762033;border-radius:22px;background:linear-gradient(145deg,#1b1013,#100a0c);box-shadow:0 8px 32px #0008,0 0 22px #f018351b;transition:.2s}.composer:focus-within{border-color:#ef2c4b;box-shadow:0 0 0 3px #f0183520,0 8px 32px #0008}.composer textarea{flex:1;min-width:0;resize:none;max-height:130px;min-height:44px;padding:10px 4px;border:0;outline:0;background:transparent;color:#f8f2f4;font:14px/1.5 Inter,system-ui,sans-serif}.composer textarea::placeholder{color:#9b8d92}.plus-btn{width:42px;height:42px;flex:0 0 42px;border:1px solid #64202e;border-radius:13px;background:#270e15;color:#ff657a;font-size:24px}.send{width:48px;height:48px;flex:0 0 48px;border:1px solid #ff5269;border-radius:14px;background:linear-gradient(145deg,#ff4058,#cf002b);box-shadow:0 0 20px #f0183550;font-size:20px;transition:.2s}.quick-menu{position:absolute;bottom:100%;left:0;display:flex;flex-direction:column;gap:6px;padding:9px;border:1px solid #54202b;border-radius:14px;background:#1b0d11;box-shadow:0 12px 30px #0009}.quick-menu[hidden]{display:none}.quick-menu button{border:0;border-radius:8px;padding:9px 12px;background:#281017;text-align:left;font-size:12px}.chat-disclaimer{text-align:center;color:#766a6f;font-size:10px;margin:8px 0 0}.chat-disclaimer .creator-credit{color:#93858a}.chat-disclaimer b{color:#ff6b80}
 .chat-drawer{position:absolute;z-index:9;top:64px;left:16px;width:min(270px,calc(100vw - 32px));padding:10px;border:1px solid #692033;border-radius:16px;background:#1b0d11;box-shadow:0 16px 40px #000c}.chat-drawer[hidden]{display:none}.chat-drawer button{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;text-align:left;color:#eee}.chat-drawer button:hover{background:#32101a}.drawer-label{padding:13px 12px 6px;color:#8c7c82;font-size:10px;letter-spacing:1.5px}
 .chat-screen{display:block!important;position:static!important;inset:auto!important;z-index:auto!important;min-height:100dvh;height:auto!important;background:transparent!important;color:var(--text);overflow:visible}.chat-topbar,.chat-compose-area,.chat-scroll{display:contents}.chat-topbar{height:auto!important;flex:initial!important}.chat-scroll{flex:initial!important;min-height:0!important;overflow:visible!important;padding:0!important}.chat-compose-area{width:auto!important;margin:0!important;padding:0!important;position:relative!important}.chat-empty[hidden]{display:none!important}
@@ -244,6 +257,7 @@ body{background-color:#050505;background-image:linear-gradient(rgba(190,25,55,.0
   <div class="chat-scroll" id="chatScrollLegacy"><div class="chat-empty" id="chatEmptyLegacy" hidden></div><div class="chat-thread" id="chatMessagesLegacy"></div></div>
   <div class="chat-compose-area"><div class="quick-menu" id="quickMenuLegacy" hidden></div><form id="formLegacy"></form></div>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
 <script>
 "use strict";
 const API_URL = "https://darkmind-ai-api.foltynfaninroblox.workers.dev/";
@@ -334,17 +348,6 @@ function addMessage(text, role, extraClass="") {
 function renderAssistantResponse(target, text) {
   target.replaceChildren();
   const parts = text.split(/```/);
-  // Treat every fenced block in one assistant reply as one complete script.
-  const fullScript = parts
-    .filter((part, index) => index % 2 === 1)
-    .map(part => {
-      const newline = part.indexOf("\n");
-      const firstLine = newline < 0 ? "" : part.slice(0, newline).trim();
-      const hasLanguage = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine);
-      return hasLanguage ? part.slice(newline + 1) : part;
-    })
-    .join("\n\n")
-    .trim();
   parts.forEach((part, index) => {
     if (index % 2 === 0) {
       if (part) {
@@ -355,30 +358,34 @@ function renderAssistantResponse(target, text) {
       }
       return;
     }
+
     const newline = part.indexOf("\n");
     const firstLine = newline < 0 ? "" : part.slice(0, newline).trim();
-    const language = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine) ? firstLine : "code";
-    const codeText = firstLine === "code" || language === "code" ? part : (newline < 0 ? part : part.slice(newline + 1));
+    const hasLanguage = /^[a-z0-9_+.#-]{1,24}$/i.test(firstLine);
+    const language = hasLanguage ? firstLine.toLowerCase() : "code";
+    const codeText = hasLanguage ? part.slice(newline + 1) : part;
     const card = document.createElement("section");
     card.className = "code-card";
+
     const head = document.createElement("div");
     head.className = "code-head";
     const label = document.createElement("span");
-    label.textContent = language.toUpperCase();
+    label.textContent = language === "code" ? "CODE" : language.toUpperCase();
     const actions = document.createElement("div");
     actions.className = "code-actions";
+
     const copy = document.createElement("button");
     copy.type = "button";
     copy.textContent = "Copy";
+    copy.setAttribute("aria-label", "Copy this code block");
     copy.addEventListener("click", async () => {
-      const scriptToCopy = fullScript || codeText;
       let helper;
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(scriptToCopy);
+          await navigator.clipboard.writeText(codeText);
         } else {
           helper = document.createElement("textarea");
-          helper.value = scriptToCopy;
+          helper.value = codeText;
           helper.setAttribute("readonly", "");
           helper.style.position = "fixed";
           helper.style.left = "-9999px";
@@ -395,32 +402,73 @@ function renderAssistantResponse(target, text) {
       }
     });
     actions.append(copy);
+
     const extensions = {lua:"lua",luau:"luau",python:"py",py:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",tsx:"tsx",jsx:"jsx",html:"html",css:"css",scss:"scss",json:"json",java:"java",kotlin:"kt",swift:"swift",c:"c",cpp:"cpp",csharp:"cs",cs:"cs",go:"go",golang:"go",rust:"rs",rs:"rs",php:"php",ruby:"rb",rb:"rb",bash:"sh",sh:"sh",shell:"sh",sql:"sql",yaml:"yml",yml:"yml",xml:"xml",dart:"dart",r:"r",scala:"scala",perl:"pl",pl:"pl",haskell:"hs",hs:"hs",elixir:"ex",ex:"ex",vue:"vue",svelte:"svelte",dockerfile:"dockerfile",makefile:"makefile",graphql:"graphql",toml:"toml",markdown:"md",md:"md"};
-    const extension = extensions[language.toLowerCase()] || "txt";
+    const extension = extensions[language] || "txt";
     const download = document.createElement("button");
     download.type = "button";
     download.textContent = "Download ." + extension;
     download.addEventListener("click", () => {
       const url = URL.createObjectURL(new Blob([codeText], {type:"text/plain;charset=utf-8"}));
       const link = document.createElement("a");
-      link.href = url; link.download = "darkmind-code." + extension; link.click();
+      link.href = url;
+      link.download = "darkcore-code." + extension;
+      link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
     actions.append(download);
+
     const fix = document.createElement("button");
     fix.type = "button";
     fix.className = "fix-code-btn";
     fix.textContent = "Fix with AI";
     fix.addEventListener("click", () => {
-      const request = "Review and fix this " + language + " code. Find syntax errors, runtime issues, logic bugs, and security problems. Return the complete corrected code in one fenced code block, explain the important fixes briefly, and do not omit any working parts.\n\n" + String.fromCharCode(96,96,96) + language + "\n" + codeText + "\n" + String.fromCharCode(96,96,96);
-      send(request);
+      const fence = String.fromCharCode(96,96,96);
+      send("Review and fix this " + language + " code. Find syntax errors, runtime issues, logic bugs, and security problems. Return the complete corrected code in one fenced code block, explain the important fixes briefly, and do not omit any working parts.\n\n" + fence + language + "\n" + codeText + "\n" + fence);
     });
     actions.append(fix);
-    head.append(label, actions);
+
     const pre = document.createElement("pre");
     const code = document.createElement("code");
     code.textContent = codeText;
+    const highlightAliases = {luau:"lua",js:"javascript",jsx:"javascript",ts:"typescript",tsx:"typescript",py:"python",sh:"bash",shell:"bash",cs:"csharp",yml:"yaml",md:"markdown"};
+    const highlightLanguage = highlightAliases[language] || language;
+    if (window.hljs) {
+      try {
+        if (language !== "code" && hljs.getLanguage(highlightLanguage)) {
+          code.innerHTML = hljs.highlight(codeText, {language:highlightLanguage, ignoreIllegals:true}).value;
+          code.classList.add("hljs", "language-" + highlightLanguage);
+        } else {
+          const detected = hljs.highlightAuto(codeText);
+          code.innerHTML = detected.value;
+          code.classList.add("hljs");
+          if (detected.language) label.textContent = detected.language.toUpperCase();
+        }
+      } catch (error) {
+        console.warn("DARKCORE code highlighting fallback:", error);
+        code.textContent = codeText;
+      }
+    }
     pre.append(code);
+
+    const lineCount = codeText.split("\n").length;
+    if (lineCount > 22) {
+      pre.classList.add("code-collapsed");
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "show-code-btn";
+      more.textContent = "Show more";
+      more.setAttribute("aria-expanded", "false");
+      more.addEventListener("click", () => {
+        const expanded = pre.classList.toggle("code-expanded");
+        pre.classList.toggle("code-collapsed", !expanded);
+        more.textContent = expanded ? "Show less" : "Show more";
+        more.setAttribute("aria-expanded", String(expanded));
+      });
+      actions.append(more);
+    }
+
+    head.append(label, actions);
     card.append(head, pre);
     target.append(card);
   });
