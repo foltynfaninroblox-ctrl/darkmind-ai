@@ -32,7 +32,13 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 23px}.mode-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-items:stretch}.mode-actions .mode-pill{width:100%;min-width:0;min-height:64px;display:flex;align-items:center;justify-content:center;margin:0;box-sizing:border-box}.mode-card{min-width:0;min-height:72px;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #51232d;border-radius:17px;background:linear-gradient(145deg,#160d10,#0c080a);text-align:left;transition:.2s}.mode-card:hover,.mode-card.selected{border-color:#f01835;box-shadow:0 0 22px #f0183525;transform:translateY(-2px)}.mode-card.selected{background:linear-gradient(145deg,#2b0c14,#12080b)}.mode-icon{font-size:25px;color:#ff2948;flex:0 0 auto}.mode-card strong{display:block;font-size:14px}.mode-card small{display:block;color:#a99da2;font-size:10px;white-space:nowrap}
 .chat-area{flex:1;min-height:210px;display:flex;flex-direction:column;justify-content:flex-start;padding:6px 5px 18px;overflow:hidden}.chat-empty{margin:auto;text-align:center;max-width:560px;padding:18px}.chat-empty-mark{width:54px;height:54px;margin:0 auto 10px;border:1px solid #762033;border-radius:50%;display:grid;place-items:center;color:#ff405b;background:#19080d;box-shadow:0 0 24px #f0183535;font-size:28px}.chat-empty h2{margin:0 0 7px;font-size:21px}.chat-empty p{margin:0;color:#a99da2;font-size:13px}.prompt-suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}.prompt-suggestions button{border:1px solid #51212b;border-radius:99px;background:#170d10;padding:8px 12px;color:#e3dadd;font-size:11px}.prompt-suggestions button:hover{border-color:var(--red)}
 .chat-thread{width:min(820px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#702032 transparent}.chat-thread:empty{display:none}.chat-thread .message{display:flex;gap:11px;align-items:flex-start;width:100%}.chat-thread .avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#270c14;border:1px solid #a51b32;color:#ff405b;font-size:12px;box-shadow:0 0 15px #f018352d}.chat-thread .message.user{justify-content:flex-end}.chat-thread .message.user .avatar{display:none}.chat-thread .bubble{max-width:88%;padding:13px 16px;border:1px solid #3d2a30;border-radius:17px;background:linear-gradient(145deg,#171114,#100c0e);color:#eee7e9;overflow-wrap:anywhere;white-space:pre-wrap}.chat-thread .message.user .bubble{background:linear-gradient(120deg,#4a0d1a,#2a0b12);border-color:#852039;border-radius:17px 5px 17px 17px}.chat-thread .message.ai .bubble{max-width:calc(100% - 48px);border-left:2px solid #d91c3c}
-.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}.code-card{margin:12px 0;border:1px solid #682333;border-radius:12px;overflow:hidden;background:#080708;max-width:100%;box-shadow:0 8px 24px #0006}.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#2a1017,#1b0d11);border-bottom:1px solid #4a1b27;color:#e4d6da;font:11px 'DM Mono',monospace}.code-actions{display:flex;gap:7px;flex-wrap:wrap}.code-actions button,.retry-btn{padding:6px 10px;border:1px solid #6a2433;border-radius:8px;background:#34111a;color:#ffe8ec;font-size:11px}.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:12px/1.7 'DM Mono',monospace;color:#f4e9ed;white-space:pre}
+.answer-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.answer-text .answer-section-title{display:block;margin:17px 0 7px;color:#ff526d;font-size:14px;font-weight:800;letter-spacing:.035em}
+.answer-text .answer-section-title:first-child{margin-top:2px}
+.answer-text .answer-paragraph{display:block;margin:0 0 10px}
+.answer-text .answer-list-line{display:block;padding-left:5px;margin:3px 0}
+.answer-text .answer-label{display:inline-block;margin:2px 0 7px;color:#ff9aaa;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.code-card{margin:12px 0;border:1px solid #682333;border-radius:12px;overflow:hidden;background:#080708;max-width:100%;box-shadow:0 8px 24px #0006}.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#2a1017,#1b0d11);border-bottom:1px solid #4a1b27;color:#e4d6da;font:11px 'DM Mono',monospace}.code-actions{display:flex;gap:7px;flex-wrap:wrap}.code-actions button,.retry-btn{padding:6px 10px;border:1px solid #6a2433;border-radius:8px;background:#34111a;color:#ffe8ec;font-size:11px}.code-card pre{margin:0;padding:14px;overflow:auto;max-width:100%;font:12px/1.7 'DM Mono',monospace;color:#f4e9ed;white-space:pre}
 .code-card pre{background:#09080a!important;max-height:390px;overscroll-behavior:contain}
 .code-card pre code.hljs{display:block;padding:0;background:transparent;color:#e9e3e6}
 .code-card .hljs-keyword,.code-card .hljs-selector-tag,.code-card .hljs-literal{color:#ff6682}
@@ -350,11 +356,36 @@ function renderAssistantResponse(target, text) {
   const parts = text.split(/```/);
   parts.forEach((part, index) => {
     if (index % 2 === 0) {
-      if (part) {
-        const paragraph = document.createElement("div");
-        paragraph.className = "answer-text";
-        paragraph.textContent = part;
-        target.append(paragraph);
+      if (part.trim()) {
+        const prose = document.createElement("div");
+        prose.className = "answer-text";
+        const lines = part.trim().split("\n");
+        let paragraph = [];
+        const flushParagraph = () => {
+          if (!paragraph.length) return;
+          const line = paragraph.join("\n").trim();
+          const node = document.createElement("div");
+          node.className = /^[-*•]\s/.test(line) || /^\d+[.)]\s/.test(line) ? "answer-list-line" : "answer-paragraph";
+          node.textContent = line;
+          prose.append(node);
+          paragraph = [];
+        };
+        lines.forEach(line => {
+          const heading = line.match(/^\s{0,3}#{1,4}\s+(.+?)\s*#*\s*$/) || line.match(/^\s*\*\*(.{2,90})\*\*\s*$/);
+          if (heading) {
+            flushParagraph();
+            const title = document.createElement("strong");
+            title.className = "answer-section-title";
+            title.textContent = heading[1].replace(/\*\*/g, "");
+            prose.append(title);
+          } else if (!line.trim()) {
+            flushParagraph();
+          } else {
+            paragraph.push(line);
+          }
+        });
+        flushParagraph();
+        target.append(prose);
       }
       return;
     }
@@ -418,21 +449,11 @@ function renderAssistantResponse(target, text) {
     });
     actions.append(download);
 
-    const fix = document.createElement("button");
-    fix.type = "button";
-    fix.className = "fix-code-btn";
-    fix.textContent = "Fix with AI";
-    fix.addEventListener("click", () => {
-      const fence = String.fromCharCode(96,96,96);
-      send("Review and fix this " + language + " code. Find syntax errors, runtime issues, logic bugs, and security problems. Return the complete corrected code in one fenced code block, explain the important fixes briefly, and do not omit any working parts.\n\n" + fence + language + "\n" + codeText + "\n" + fence);
-    });
-    actions.append(fix);
-
     const pre = document.createElement("pre");
     const code = document.createElement("code");
     code.textContent = codeText;
-    const highlightAliases = {luau:"lua",js:"javascript",jsx:"javascript",ts:"typescript",tsx:"typescript",py:"python",sh:"bash",shell:"bash",cs:"csharp",yml:"yaml",md:"markdown"};
-    const highlightLanguage = highlightAliases[language] || language;
+    const aliases = {luau:"lua",js:"javascript",jsx:"javascript",ts:"typescript",tsx:"typescript",py:"python",sh:"bash",shell:"bash",cs:"csharp",yml:"yaml",md:"markdown"};
+    const highlightLanguage = aliases[language] || language;
     if (window.hljs) {
       try {
         if (language !== "code" && hljs.getLanguage(highlightLanguage)) {
@@ -450,9 +471,7 @@ function renderAssistantResponse(target, text) {
       }
     }
     pre.append(code);
-
-    const lineCount = codeText.split("\n").length;
-    if (lineCount > 22) {
+    if (codeText.split("\n").length > 22) {
       pre.classList.add("code-collapsed");
       const more = document.createElement("button");
       more.type = "button";
@@ -467,7 +486,6 @@ function renderAssistantResponse(target, text) {
       });
       actions.append(more);
     }
-
     head.append(label, actions);
     card.append(head, pre);
     target.append(card);
@@ -496,10 +514,18 @@ async function send(message) {
   const timeout = setTimeout(() => controller.abort(), 115000);
 
   try {
-    const response = await fetch(API_URL, {
+    const codeFormattingInstruction = [
+      "When this is a coding or programming request, keep explanations and source code strictly separate.",
+      "Use this order when relevant: OVERVIEW; FILE STRUCTURE; IMPLEMENTATION; SETUP INSTRUCTIONS; FEATURES; SECURITY & VALIDATION.",
+      "For every script, state FILE NAME, LOCATION, TYPE, and PURPOSE in normal prose before its code block.",
+      "Put only the complete source code inside each fenced code block. Never put explanations, setup steps, comments meant as prose, or file paths inside code blocks.",
+      "Use one separately fenced code block per file and label each fence with its real language (for Roblox use luau).",
+      "After all code blocks, put setup instructions and security notes in normal prose. Do not omit code or claim it was tested unless it was.",
+      "For non-coding requests, answer naturally without forcing this template."
+    ].join("\\n");\n    const response = await fetch(API_URL, {
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=UTF-8","Accept":"text/event-stream"},
-      body:JSON.stringify({message,history}),
+      body:JSON.stringify({message: message + "\\n\\n" + codeFormattingInstruction,history}),
       signal:controller.signal,
       cache:"no-store"
     });
