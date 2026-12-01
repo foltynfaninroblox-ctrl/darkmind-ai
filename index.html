@@ -522,7 +522,8 @@ async function send(message) {
       "Use one separately fenced code block per file and label each fence with its real language (for Roblox use luau).",
       "After all code blocks, put setup instructions and security notes in normal prose. Do not omit code or claim it was tested unless it was.",
       "For non-coding requests, answer naturally without forcing this template."
-    ].join("\\n");\n    const response = await fetch(API_URL, {
+    ].join("\n");
+    const response = await fetch(API_URL, {
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=UTF-8","Accept":"text/event-stream"},
       body:JSON.stringify({message: message + "\\n\\n" + codeFormattingInstruction,history}),
